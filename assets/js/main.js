@@ -117,6 +117,12 @@ const translations = {
     "skill.wsl": "Mon environnement de développement : terminal Linux, Python et Git sous Windows.",
     "skill.github": "Versionnement et hébergement de mes projets, avec l'historique des modifications.",
 
+    "audio.play": "Lancer la musique",
+    "audio.pause": "Pause",
+    "audio.error": "Audio indisponible — réessayer",
+    "audio.status_on": "Musique d'ambiance en lecture",
+    "audio.status_off": "Musique d'ambiance en pause",
+
     "contact.title": "Contact",
     "contact.intro": "Une mission à me confier ? Écris-moi, je réponds vite.",
     "contact.email_label": "E-mail",
@@ -241,6 +247,12 @@ const translations = {
     "skill.wsl": "My development environment: Linux terminal, Python and Git on Windows.",
     "skill.github": "Versioning and hosting for my projects, with the full change history.",
 
+    "audio.play": "Play music",
+    "audio.pause": "Pause",
+    "audio.error": "Audio unavailable — retry",
+    "audio.status_on": "Ambient music playing",
+    "audio.status_off": "Ambient music paused",
+
     "contact.title": "Contact",
     "contact.intro": "Got a mission for me? Drop me a line, I reply fast.",
     "contact.email_label": "Email",
@@ -316,6 +328,9 @@ function setLang(lang) {
 
   // Compteur du filtre (texte traduit)
   applyFilter();
+
+  // Le libellé du bouton audio dépend de son état (lecture / pause / erreur)
+  updateAudioUi();
 
   // Le libellé du burger dépend de son état (ouvert / fermé)
   syncBurgerLabel();
@@ -684,6 +699,61 @@ function initModal() {
   });
 }
 
+/* ==========================================================
+   Musique d'ambiance
+   - Jamais de lecture automatique : démarre uniquement au clic
+   - Volume modéré par défaut ; erreurs de chargement gérées sans rien casser
+   ========================================================== */
+const AUDIO_VOLUME = 0.25;
+let audioState = "idle";   // idle | playing | paused | error
+
+/** Met à jour le libellé et l'apparence du bouton (appelée aussi au changement de langue). */
+function updateAudioUi() {
+  const btn = document.getElementById("audio-toggle");
+  const label = document.getElementById("audio-label");
+  if (!btn || !label) return;
+  const key = audioState === "playing" ? "audio.pause" : audioState === "error" ? "audio.error" : "audio.play";
+  label.textContent = t(key);
+  btn.classList.toggle("is-playing", audioState === "playing");
+  btn.classList.toggle("is-error", audioState === "error");
+}
+
+function setAudioState(state) {
+  audioState = state;
+  updateAudioUi();
+  // Annonce vocale uniquement lors d'un vrai changement d'état (pas au changement de langue)
+  const status = document.getElementById("audio-status");
+  if (!status) return;
+  const msg = { playing: "audio.status_on", paused: "audio.status_off", error: "audio.error" }[state];
+  status.textContent = msg ? t(msg) : "";
+}
+
+function initAudio() {
+  const audio = document.getElementById("ambient-audio");
+  const btn = document.getElementById("audio-toggle");
+  if (!audio || !btn) return;
+  audio.volume = AUDIO_VOLUME;
+
+  // Fichier introuvable, réseau coupé, format non supporté…
+  audio.addEventListener("error", () => setAudioState("error"));
+
+  btn.addEventListener("click", async () => {
+    if (!audio.paused) {                       // lecture en cours -> pause
+      audio.pause();
+      setAudioState("paused");
+      return;
+    }
+    try {
+      if (audioState === "error") audio.load(); // nouvel essai après une erreur
+      await audio.play();
+      setAudioState("playing");
+    } catch (err) {
+      if (err && err.name === "AbortError") return;           // play() interrompu par un pause()/load()
+      setAudioState(err && err.name === "NotAllowedError" ? "paused" : "error");
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setLang(getInitialLang());
   initMobileMenu();
@@ -693,6 +763,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initTips();
   initFilters();
   initModal();
+  // L'audio est un bonus : s'il échoue, le reste du site doit continuer à fonctionner
+  try { initAudio(); } catch (_) { /* ignoré */ }
   initCopyEmail();
 
   const toggle = document.getElementById("lang-toggle");

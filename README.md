@@ -75,6 +75,13 @@ Toutes les couleurs, rayons et hauteurs récurrents sont des variables CSS décl
 - Section **Contact** : lien GitHub et bouton de **copie d'e-mail en un clic** avec confirmation « Copié ! / Copied! » (repli automatique si l'API presse-papiers n'est pas disponible).
 - **Footer** : raccourcis vers les sections, lien GitHub et indicateur de la langue active.
 
+### Musique d'ambiance
+- Bouton **Lancer la musique / Pause** en bas à gauche, traduit FR/EN, avec mini-égaliseur animé pendant la lecture.
+- **Jamais de lecture automatique** : le son ne démarre qu'au clic. Le fichier (≈ 3 Mo) n'est même pas téléchargé avant (`preload="none"`).
+- Volume modéré par défaut (**0,25**, constante `AUDIO_VOLUME` dans `main.js`).
+- Si le fichier est introuvable ou non supporté, le bouton affiche « Audio indisponible — réessayer » et le reste du site continue de fonctionner ; un clic relance le chargement.
+- La musique est une boucle synthwave **originale générée par script** (voir [Crédits](#crédits)).
+
 ### Effets visuels
 - Parallaxe légère du Hero, scanlines et halo néon, apparition progressive des sections au défilement (*reveal*), favicon SVG aux couleurs de LEO.VC.
 - Tous les effets respectent `prefers-reduced-motion: reduce` (voir plus bas).
@@ -90,11 +97,18 @@ portfolio-gta6/
     │   └── style.css        # Thème Vice City, composants, responsive, mouvement réduit
     ├── js/
     │   └── main.js          # Traductions + toutes les interactions (voir ci-dessous)
+    ├── audio/
+    │   └── vice-city-night-drive.wav  # Boucle synthwave d'ambiance (≈ 37 s, 3,1 Mo)
     └── img/
         ├── favicon.svg                # Logo LEO.VC
         ├── og-image.png               # Aperçu de partage 1200×630
         └── Jason-Duval-Key-Art.webp   # Portrait de la fiche personnage
+
+tools/
+└── generate-ambience.js     # Regénère la boucle audio (Node.js, sans dépendance)
 ```
+
+Le dossier `tools/` n'est utile qu'au développement : le site n'en dépend pas.
 
 **Organisation de `main.js`** : un dictionnaire `translations`, puis une fonction `init…` par fonctionnalité, toutes lancées au `DOMContentLoaded`.
 
@@ -109,6 +123,7 @@ portfolio-gta6/
 | `initFilters()` / `applyFilter()` | Filtres de missions et compteur |
 | `initModal()` / `renderModal()` | Fenêtre de détails des projets |
 | `initCopyEmail()` | Copie de l'e-mail |
+| `initAudio()` / `setAudioState()` | Bouton de musique d'ambiance (lecture au clic, gestion d'erreur) |
 
 `style.css` est découpé en sections numérotées (variables, base, navigation, Hero, sections, fiche, missions, modale, compétences, contact, footer, responsive).
 
@@ -151,6 +166,9 @@ node --check assets/js/main.js
 | Le détail d'un projet | `PROJECTS` dans `main.js` (nom, techno, liens) + clés `proj.<id>.*` du dictionnaire |
 | Une compétence | `index.html`, section Compétences + clé `skill.<id>` du dictionnaire |
 | Les couleurs | Variables `:root` dans `style.css` |
+| La musique | Remplacer le fichier dans `assets/audio/` et adapter l'attribut `src` de `<audio id="ambient-audio">` dans `index.html` (garder un chemin **relatif** et respecter la casse du nom de fichier : GitHub Pages y est sensible) |
+| Le volume par défaut | `AUDIO_VOLUME` dans `main.js` (0 à 1) |
+| La boucle générée | Tempo, accords et mixage dans `tools/generate-ambience.js`, puis `node tools/generate-ambience.js` |
 | L'intensité des scanlines / du voile du Hero | `.hero__scan` et `.hero__content::before` dans `style.css` |
 
 Le bouton de langue bascule uniquement entre `fr` et `en`. Pour ajouter une troisième langue, il faut ajouter un objet dans `translations` avec les mêmes clés **et** adapter le bouton (`#lang-toggle`) et son gestionnaire dans `main.js`.
@@ -176,4 +194,5 @@ Le bouton de langue bascule uniquement entre `fr` et `en`. Pour ajouter une troi
 - Conception et code : **Léo Baskarane** — [github.com/Amaterasu-leox](https://github.com/Amaterasu-leox)
 - Inspiration visuelle : l'univers de *Grand Theft Auto VI* (Rockstar Games). Projet de fan sans lien officiel.
 - Le portrait de la fiche personnage est un artwork de *GTA VI* appartenant à Rockstar Games ; il est utilisé ici à titre purement illustratif. Pour une mise en ligne publique, privilégie une image dont tu détiens les droits.
+- Musique d'ambiance : boucle synthwave **originale**, composée et synthétisée par `tools/generate-ambience.js` (aucun échantillon ni morceau tiers). Elle est placée dans le domaine public (**CC0**) : aucune attribution requise. Si tu la remplaces par un morceau externe, vérifie sa licence et ajoute l'attribution ici si elle l'exige.
 - Polices : [Bebas Neue](https://fonts.google.com/specimen/Bebas+Neue), [Rajdhani](https://fonts.google.com/specimen/Rajdhani) et [Inter](https://fonts.google.com/specimen/Inter) via Google Fonts (licence OFL).
