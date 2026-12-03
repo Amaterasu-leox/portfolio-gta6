@@ -162,12 +162,11 @@ Le bouton de langue bascule uniquement entre `fr` et `en`. Pour ajouter une troi
 - **Clavier** : focus néon visible (`:focus-visible`), infobulles accessibles au focus, `Échap` pour le menu, les infobulles et la fenêtre de détails.
 - **Lecteurs d'écran** : `aria-label` traduits, `aria-expanded` sur le burger, `aria-pressed` sur les filtres, annonce du compteur de filtres et de la copie d'e-mail (`aria-live`).
 - **`prefers-reduced-motion: reduce`** : transitions, animations, parallaxe, *reveal* et défilement doux sont désactivés, pseudo-éléments compris.
-- **SEO** : meta description, balises Open Graph (`og:title`, `og:description`, `og:type`, `og:image`, `og:locale`) et `twitter:card`, favicon SVG, `theme-color`.
+- **SEO** : meta description, balises Open Graph (`og:title`, `og:description`, `og:type`, `og:url`, `og:image` en URL absolue GitHub Pages, `og:locale`) et `twitter:card`, favicon SVG, `theme-color`.
 - **Performances** : aucune dépendance JS, portrait en WebP avec `loading="lazy"`, écouteurs de `scroll` passifs, et mise à jour de la barre de progression et de la parallaxe limitée à une exécution par frame.
 
 ## Avant la mise en ligne
 
-- [ ] Passer `og:image` en **URL absolue** et ajouter `og:url` dans le `<head>` (les réseaux sociaux n'acceptent pas les chemins relatifs).
 - [ ] Vérifier les liens GitHub des missions : le *Full-Stack To-Do App* pointe pour l'instant vers le profil, faute de dépôt public.
 - [ ] Relire les textes de contexte, d'architecture et de résolution des modales : ils doivent refléter l'état réel de chaque dépôt.
 - [ ] Contrôler les tags d'état des missions (*Terminé*, *En cours*, *Projet encadré*).
