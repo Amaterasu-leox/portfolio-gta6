@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Vice City Edition</title>
+  <meta name="description" content="Portfolio développeur inspiré de GTA 6 : ambiance Vice City, néons et coucher de soleil.">
+  <!-- Open Graph / aperçu de partage (les robots ne lisent pas le JS : texte FR par défaut).
+       TODO : une fois le site en ligne, passer og:image en URL absolue et ajouter og:url -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LEO.VC">
+  <meta property="og:title" content="Léo Baskarane — Développeur Back-end Python | Vice City Edition">
+  <meta property="og:description" content="Portfolio développeur inspiré de GTA 6 : ambiance Vice City, néons et coucher de soleil. APIs, bases de données et interfaces web.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Léo Baskarane, développeur Back-end Python : soleil rétro rayé et grille néon façon Vice City">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0D0B14">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Barre de progression de lecture -->
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
+  <!-- Arrière-plan du menu mobile : un clic ferme le menu -->
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav">
+    <a href="#hero" class="nav__logo">LEO<span>.VC</span></a>
+    <nav class="nav__links" id="nav-links" aria-label="Navigation principale" data-i18n-aria="nav.aria">
+      <a href="#profil" data-i18n="nav.profile">Profil</a>
+      <a href="#missions" data-i18n="nav.missions">Missions</a>
+      <a href="#skills" data-i18n="nav.skills">Compétences</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <!-- Bouton de langue : rendu fonctionnel par main.js -->
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Changer de langue / Switch language">
+        <span class="lang-btn__opt is-active" data-lang="fr">FR</span>
+        <span class="lang-btn__sep">/</span>
+        <span class="lang-btn__opt" data-lang="en">EN</span>
+      </button>
+      <!-- Bouton burger : visible uniquement sous 800 px -->
+      <button class="nav__burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu" data-i18n-aria="nav.open">
+        <span class="nav__burger-bar"></span>
+        <span class="nav__burger-bar"></span>
+        <span class="nav__burger-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__sun" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__scan" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__tag" data-i18n="hero.tag">Bienvenue à Vice City</p>
+        <h1 class="hero__title">
+          <span class="hero__name">Léo Baskarane</span>
+          <span class="hero__role" data-i18n="hero.role">Développeur Back-end Python</span>
+        </h1>
+        <p class="hero__subtitle" data-i18n="hero.subtitle">APIs, bases de données et interfaces web — construits proprement, livrés avec style.</p>
+        <div class="hero__cta">
+          <a href="#missions" class="btn btn--primary" data-i18n="hero.cta1">Voir les missions</a>
+          <a href="#profil" class="btn btn--ghost" data-i18n="hero.cta2">Fiche personnage</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FICHE PERSONNAGE ============ -->
+    <section class="section" id="profil">
+      <h2 class="section__title" data-i18n="profile.title">Fiche personnage</h2>
+      <div class="profile">
+        <figure class="profile__avatar">
+          <img src="assets/img/Jason-Duval-Key-Art.webp" data-i18n-alt="profile.avatar_alt" alt="Illustration de Jason Duval, personnage de GTA 6 : un homme au regard dur, en chemise bleue à motifs de palmiers sur un t-shirt blanc, braquant un pistolet devant les gratte-ciel pastel de Vice City" width="480" height="480" loading="lazy" decoding="async">
+        </figure>
+        <div class="profile__info">
+          <h3 class="profile__name">Léo Baskarane</h3>
+          <p class="profile__alias has-tip" tabindex="0" aria-describedby="tip-alias">
+            <span data-i18n="profile.alias">Alias : « The Backend Kid »</span>
+            <span class="tip" role="tooltip" id="tip-alias" data-i18n="tip.alias">Mon pseudo de dev, façon GTA.</span>
+          </p>
+          <p class="profile__bio" data-i18n="profile.bio">Développeur passionné par Python et le web. J'aime concevoir des APIs robustes, structurer des bases de données et donner vie à des interfaces soignées.</p>
+          <dl class="profile__stats">
+            <div class="stat">
+              <dt data-i18n="profile.class">Classe</dt>
+              <dd data-i18n="profile.class_val">Développeur Full-Stack junior</dd>
+            </div>
+            <div class="stat has-tip" tabindex="0" aria-describedby="tip-base">
+              <dt data-i18n="profile.base">Base</dt>
+              <dd>Ubuntu / WSL<span class="tip" role="tooltip" id="tip-base" data-i18n="tip.base">Mon environnement de travail : Ubuntu sous WSL.</span></dd>
+            </div>
+            <div class="stat has-tip" tabindex="0" aria-describedby="tip-weapon">
+              <dt data-i18n="profile.weapon">Arme principale</dt>
+              <dd>Python<span class="tip" role="tooltip" id="tip-weapon" data-i18n="tip.weapon">Le langage que je maîtrise le mieux.</span></dd>
+            </div>
+            <div class="stat">
+              <dt data-i18n="profile.status">Statut</dt>
+              <dd><span class="status-dot" aria-hidden="true"></span><span data-i18n="profile.status_val">Ouvert aux opportunités</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="profile__cta">
+        <a href="#contact" class="btn btn--primary" data-i18n="profile.cta">Me contacter</a>
+      </div>
+    </section>
+
+    <!-- ============ MISSIONS ============ -->
+    <section class="section" id="missions">
+      <h2 class="section__title" data-i18n="missions.title">Missions</h2>
+
+      <!-- Filtres par technologie (logique dans main.js) -->
+      <div class="filters" role="group" aria-labelledby="filters-label">
+        <span class="filters__label" id="filters-label" data-i18n="missions.filter">Filtrer par techno</span>
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="filter.all">Tous</button>
+        <button class="filter" type="button" data-filter="python" aria-pressed="false">Python</button>
+        <button class="filter" type="button" data-filter="fastapi" aria-pressed="false">FastAPI</button>
+        <button class="filter" type="button" data-filter="mysql" aria-pressed="false">MySQL</button>
+        <button class="filter" type="button" data-filter="htmljs" aria-pressed="false">HTML/CSS/JS</button>
+      </div>
+      <p class="filters__count" id="filters-count" role="status" aria-live="polite"></p>
+
+      <div class="missions">
+
+        <article class="mission" data-project="m1" data-tech="python fastapi mysql">
+          <div class="mission__head">
+            <span class="mission__num">01</span>
+            <span class="status-tag status-tag--wip" data-i18n="status.wip">En cours</span>
+          </div>
+          <h3 class="mission__name">Task Manager API</h3>
+          <p class="mission__desc" data-i18n="missions.m1">API REST de gestion de tâches : CRUD complet, validation des données et persistance MySQL.</p>
+          <ul class="tags">
+            <li>Python</li><li>FastAPI</li><li>MySQL</li>
+          </ul>
+          <div class="mission__actions">
+            <button class="mission__more" type="button" data-open="m1" aria-haspopup="dialog" data-i18n="missions.details">Voir le détail</button>
+            <a href="https://github.com/Amaterasu-leox/task-manager-api" class="mission__link" target="_blank" rel="noopener noreferrer" data-i18n="missions.link">Voir le code →</a>
+          </div>
+        </article>
+
+        <article class="mission" data-project="m2" data-tech="htmljs fastapi mysql">
+          <div class="mission__head">
+            <span class="mission__num">02</span>
+            <span class="status-tag status-tag--supervised" data-i18n="status.supervised">Projet encadré</span>
+          </div>
+          <h3 class="mission__name">Full-Stack To-Do App</h3>
+          <p class="mission__desc" data-i18n="missions.m2">Application de to-do complète : interface web dynamique connectée à une API et une base de données.</p>
+          <ul class="tags">
+            <li>HTML/CSS/JS</li><li>FastAPI</li><li>MySQL</li>
+          </ul>
+          <div class="mission__actions">
+            <button class="mission__more" type="button" data-open="m2" aria-haspopup="dialog" data-i18n="missions.details">Voir le détail</button>
+            <a href="https://github.com/Amaterasu-leox" class="mission__link" target="_blank" rel="noopener noreferrer" data-i18n="missions.link">Voir le code →</a>
+          </div>
+        </article>
+
+        <article class="mission" data-project="m3" data-tech="htmljs github">
+          <div class="mission__head">
+            <span class="mission__num">03</span>
+            <span class="status-tag status-tag--done" data-i18n="status.done">Terminé</span>
+          </div>
+          <h3 class="mission__name">Portfolio &amp; Terminal</h3>
+          <p class="mission__desc" data-i18n="missions.m3">Portfolio personnel avec un terminal interactif pour explorer mon profil en ligne de commande.</p>
+          <ul class="tags">
+            <li>HTML/CSS/JS</li><li>GitHub</li>
+          </ul>
+          <div class="mission__actions">
+            <button class="mission__more" type="button" data-open="m3" aria-haspopup="dialog" data-i18n="missions.details">Voir le détail</button>
+            <a href="https://github.com/Amaterasu-leox/portfolio-leo" class="mission__link" target="_blank" rel="noopener noreferrer" data-i18n="missions.link">Voir le code →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ COMPÉTENCES ============ -->
+    <section class="section" id="skills">
+      <h2 class="section__title" data-i18n="skills.title">Compétences</h2>
+      <p class="skills__hint" data-i18n="skills.hint">Survole ou touche un outil pour voir comment je l'utilise.</p>
+      <div class="skill-groups">
+        <section class="skill-group" aria-labelledby="sg-back">
+          <h3 class="skill-group__title" id="sg-back" data-i18n="skills.back">Back-end</h3>
+          <ul class="skills">
+          <li class="skill has-tip" tabindex="0" aria-describedby="tip-python">
+            <span class="skill__name">Python</span>
+            <span class="tip" role="tooltip" id="tip-python" data-i18n="skill.python"></span>
+          </li>
+          <li class="skill has-tip" tabindex="0" aria-describedby="tip-fastapi">
+            <span class="skill__name">FastAPI</span>
+            <span class="tip" role="tooltip" id="tip-fastapi" data-i18n="skill.fastapi"></span>
+          </li>
+          <li class="skill has-tip" tabindex="0" aria-describedby="tip-mysql">
+            <span class="skill__name">MySQL</span>
+            <span class="tip" role="tooltip" id="tip-mysql" data-i18n="skill.mysql"></span>
+          </li>
+          </ul>
+        </section>
+
+        <section class="skill-group" aria-labelledby="sg-front">
+          <h3 class="skill-group__title" id="sg-front" data-i18n="skills.front">Front-end</h3>
+          <ul class="skills">
+          <li class="skill has-tip" tabindex="0" aria-describedby="tip-html">
+            <span class="skill__name">HTML</span>
+            <span class="tip" role="tooltip" id="tip-html" data-i18n="skill.html"></span>
+          </li>
+          <li class="skill has-tip" tabindex="0" aria-describedby="tip-css">
+            <span class="skill__name">CSS</span>
+            <span class="tip" role="tooltip" id="tip-css" data-i18n="skill.css"></span>
+          </li>
+          <li class="skill has-tip" tabindex="0" aria-describedby="tip-js">
+            <span class="skill__name">JavaScript</span>
+            <span class="tip" role="tooltip" id="tip-js" data-i18n="skill.js"></span>
+          </li>
+          </ul>
+        </section>
+
+        <section class="skill-group" aria-labelledby="sg-tools">
+          <h3 class="skill-group__title" id="sg-tools" data-i18n="skills.tools">Environnement &amp; Outils</h3>
+          <ul class="skills">
+          <li class="skill has-tip" tabindex="0" aria-describedby="tip-vscode">
+            <span class="skill__name">VS Code</span>
+            <span class="tip" role="tooltip" id="tip-vscode" data-i18n="skill.vscode"></span>
+          </li>
+          <li class="skill has-tip" tabindex="0" aria-describedby="tip-wsl">
+            <span class="skill__name">Ubuntu / WSL</span>
+            <span class="tip" role="tooltip" id="tip-wsl" data-i18n="skill.wsl"></span>
+          </li>
+          <li class="skill has-tip" tabindex="0" aria-describedby="tip-github">
+            <span class="skill__name">GitHub</span>
+            <span class="tip" role="tooltip" id="tip-github" data-i18n="skill.github"></span>
+          </li>
+          </ul>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <!-- E-mail : à modifier dans data-email ET dans le texte affiché -->
+    <section class="section" id="contact">
+      <h2 class="section__title" data-i18n="contact.title">Contact</h2>
+      <p class="contact__intro" data-i18n="contact.intro">Une mission à me confier ? Écris-moi, je réponds vite.</p>
+      <div class="contact">
+        <button class="contact__card" id="copy-email" type="button" data-email="baskaraneleo@forcefabric.com">
+          <span class="contact__label" data-i18n="contact.email_label">E-mail</span>
+          <span class="contact__value">baskaraneleo@forcefabric.com</span>
+          <span class="contact__hint" id="copy-hint" role="status" aria-live="polite" data-i18n="contact.copy">Cliquer pour copier</span>
+        </button>
+        <a class="contact__card" href="https://github.com/Amaterasu-leox" target="_blank" rel="noopener noreferrer">
+          <span class="contact__label">GitHub</span>
+          <span class="contact__value">github.com/Amaterasu-leox</span>
+          <span class="contact__hint" data-i18n="contact.github_hint">Voir mes dépôts →</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="#hero" class="nav__logo" aria-label="LEO.VC">LEO<span>.VC</span></a>
+        <p data-i18n="footer.text">Fait avec du néon et du café.</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Raccourcis" data-i18n-aria="footer.nav_aria">
+        <a href="#profil" data-i18n="nav.profile">Profil</a>
+        <a href="#missions" data-i18n="nav.missions">Missions</a>
+        <a href="#skills" data-i18n="nav.skills">Compétences</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="footer__meta">
+        <a href="https://github.com/Amaterasu-leox" target="_blank" rel="noopener noreferrer" class="footer__github">GitHub ↗</a>
+        <!-- Indicateur de langue active (mis à jour par main.js) -->
+        <p class="footer__lang">
+          <span data-i18n="footer.lang">Langue : Français</span>
+          <span class="footer__lang-pill" id="footer-lang-code">FR</span>
+        </p>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 Léo Baskarane</p>
+  </footer>
+
+  <!-- Détails d'un projet : rempli par main.js -->
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal__panel">
+      <button class="modal__close" id="modal-close" type="button" aria-label="Fermer la fenêtre" data-i18n-aria="modal.close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="modal__status" id="modal-status"></p>
+      <h2 class="modal__title" id="modal-title"></h2>
+      <ul class="tags" id="modal-tags"></ul>
+      <section class="modal__block">
+        <h3 data-i18n="modal.context">Contexte</h3>
+        <p id="modal-context"></p>
+      </section>
+      <section class="modal__block">
+        <h3 data-i18n="modal.arch">Architecture</h3>
+        <ul class="modal__list" id="modal-arch"></ul>
+      </section>
+      <section class="modal__block">
+        <h3 data-i18n="modal.solved">Ce qui a été résolu</h3>
+        <ul class="modal__list" id="modal-solved"></ul>
+      </section>
+      <div class="modal__links" id="modal-links"></div>
+    </div>
+  </dialog>
+
+  <!-- Retour en haut : apparaît après le défilement -->
+  <button class="to-top" id="to-top" type="button" aria-label="Retour en haut" data-i18n-aria="top.aria">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </button>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

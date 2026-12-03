@@ -1,0 +1,12 @@
+# OS & éditeurs
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+*.tmp
+*.log
+
+# Dépendances / caches éventuels
+node_modules/
+__pycache__/
+.pytest_cache/
