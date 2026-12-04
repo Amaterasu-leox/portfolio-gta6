@@ -462,12 +462,6 @@ ul { list-style: none; }
   width: .5rem; height: .5rem; margin-right: .5rem; border-radius: 50%;
   background: #5CFFB0; box-shadow: 0 0 8px #5CFFB0; animation: dot-pulse 2s ease-in-out infinite;
 }
-.mission__link {
-  align-self: flex-start;
-  font-family: var(--font-ui); font-weight: 700; color: #FF8A8A; letter-spacing: .06em;
-  transition: color .2s, text-shadow .2s, letter-spacing .2s;
-}
-.mission__link:hover { color: var(--gold); text-shadow: var(--glow-coral); letter-spacing: .1em; }
 
 /* Infobulle des compétences : centrée au-dessus de la carte */
 .skill .tip { left: 50%; transform: translate(-50%, 4px); text-align: center; max-width: min(240px, 80vw); }

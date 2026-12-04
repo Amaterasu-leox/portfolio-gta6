@@ -63,7 +63,7 @@ Toutes les couleurs, rayons et hauteurs récurrents sont des variables CSS décl
 ### Missions
 - **Filtres par technologie** : Tous, Python, FastAPI, MySQL, HTML/CSS/JS. Les cartes se masquent/réapparaissent avec animation, et un compteur annonce le nombre de missions affichées (lecteurs d'écran inclus).
 - **Tag d'état** sur chaque carte : *Terminé*, *En cours* ou *Projet encadré*.
-- Les boutons d'action (« Voir le détail », « Voir le code ») sont ancrés en bas de carte : ils restent alignés même quand les badges techno passent sur deux lignes.
+- Le bouton « Voir le détail » est ancré en bas de carte : il reste aligné même quand les badges techno passent sur deux lignes.
 - **Fenêtre de détails** (`<dialog>` natif) pour chaque projet : contexte, architecture, ce qui a été résolu, liens GitHub. Fermeture par **Échap**, par le bouton ou en cliquant sur le fond ; le focus revient sur la carte d'origine.
 - Badge **« Démo live »** (pastille verte) sur les cartes dont le projet est en ligne : à ajouter à la main dans `index.html` (et `demo` dans `PROJECTS` de `main.js`).
 - Mobile (< 640 px) : pastille audio (gauche) et bouton « retour en haut » (droite) ne se chevauchent jamais et le bas de page leur réserve de la place.
