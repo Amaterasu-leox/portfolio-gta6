@@ -275,6 +275,7 @@ ul { list-style: none; }
   -webkit-text-stroke: 1px #1a0a24;
   paint-order: stroke fill;
   text-shadow: 0 2px 8px rgba(13, 11, 20, .95), 0 0 16px rgba(13, 11, 20, .8);
+  text-wrap: balance;   /* titre plus long : coupe les lignes de façon équilibrée */
 }
 .hero__subtitle {
   max-width: 720px; margin: 0 auto 2rem; color: #FFF4E6; font-weight: 500;
@@ -339,7 +340,8 @@ ul { list-style: none; }
 
 /* Infobulles (survol, focus clavier, ou clic/tap via .is-open) */
 .has-tip { position: relative; cursor: help; }
-.stat.has-tip dt::after { content: " ⓘ"; opacity: .6; }
+/* Icône ⓘ : or plein + léger halo, pour ressortir sur le fond violet foncé (contraste ≈ 11:1) */
+.stat.has-tip dt::after { content: " ⓘ"; color: var(--gold); opacity: 1; font-size: 1.05em; text-shadow: 0 0 8px rgba(255, 204, 112, .55); }
 .profile__alias.has-tip > [data-i18n="profile.alias"] { border-bottom: 1px dotted rgba(255, 204, 112, .6); }
 .tip {
   position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 5;
@@ -446,6 +448,19 @@ ul { list-style: none; }
   transform: translateY(-2px);
   background: var(--magenta); color: #1a0f1f; border-color: var(--magenta);
   box-shadow: var(--glow-magenta);
+}
+/* Badge « Démo live » : pastille néon verte (même teinte que « Terminé » / point de statut) */
+.mission__demo {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: .1rem;
+  padding: .25rem .8rem; border-radius: 999px;
+  font-family: var(--font-ui); font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
+  color: #7CFFC4; background: rgba(92, 255, 176, .1); border: 1px solid rgba(92, 255, 176, .6);
+  transition: background .2s, box-shadow .2s, transform .2s;
+}
+.mission__demo:hover { background: rgba(92, 255, 176, .2); box-shadow: 0 0 14px rgba(92, 255, 176, .45); transform: translateY(-2px); }
+.live-dot {
+  width: .5rem; height: .5rem; margin-right: .5rem; border-radius: 50%;
+  background: #5CFFB0; box-shadow: 0 0 8px #5CFFB0; animation: dot-pulse 2s ease-in-out infinite;
 }
 .mission__link {
   align-self: flex-start;
@@ -610,14 +625,29 @@ body.is-modal { overflow: hidden; }
 @media (max-width: 480px) {
   .profile__stats { grid-template-columns: 1fr; }
   .modal__panel { padding: 1.4rem; }
-  /* Petit écran : pastille ronde (le libellé reste lu par les lecteurs d'écran), sauf en cas d'erreur */
-  .audio-btn { width: 46px; padding: 0; justify-content: center; gap: .4rem; }
+  .footer__inner { grid-template-columns: 1fr; }
+}
+
+/* Boutons flottants sur mobile (< 640px) : décalés du bord (encoche / barre d'accueil comprises),
+   jamais l'un sur l'autre, et le bas de page leur laisse la place pour ne rien masquer. */
+@media (max-width: 639px) {
+  .to-top   { right: max(.8rem, env(safe-area-inset-right));  bottom: max(.8rem, env(safe-area-inset-bottom));  width: 44px; height: 44px; }
+  .audio-btn {
+    left: max(.8rem, env(safe-area-inset-left)); bottom: max(.8rem, env(safe-area-inset-bottom));
+    height: 44px;
+    /* largeur max = écran − marges − bouton retour en haut − espace : pas de chevauchement, même en erreur */
+    max-width: calc(100vw - 2 * max(.8rem, env(safe-area-inset-left)) - 44px - .6rem);
+    /* pastille ronde (le libellé reste lu par les lecteurs d'écran), sauf en cas d'erreur */
+    width: 44px; padding: 0; justify-content: center; gap: .4rem;
+  }
   .audio-btn:not(.is-error) .audio-btn__label {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
   .audio-btn.is-playing { width: auto; padding: 0 .9rem; }
-  .audio-btn.is-error { width: auto; padding: 0 1rem; font-size: .8rem; }
-  .footer__inner { grid-template-columns: 1fr; }
+  .audio-btn.is-error { width: auto; padding: 0 .9rem; font-size: .75rem; letter-spacing: .04em; }
+  .audio-btn.is-error .audio-btn__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Réserve sous le copyright : les boutons fixes ne le recouvrent jamais en bas de page */
+  .footer { padding-bottom: calc(1.5rem + 44px + 1.6rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
