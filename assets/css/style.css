@@ -435,8 +435,11 @@ ul { list-style: none; }
 .mission__name { color: #FFF8F0; }
 .mission__desc { color: #D6CEEA; }
 .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
-/* Sur les cartes, les badges absorbent l'espace libre (1 ou 2 lignes) sans décaler les actions */
-.mission .tags { flex: 1; align-content: flex-start; }
+/* Les tags restent collés à leur contenu (le badge « Démo live » les suit de près) ;
+   c'est .mission__actions { margin-top: auto } qui absorbe l'espace libre et garde les boutons alignés. */
+.mission .tags { align-content: flex-start; }
+/* Respiration minimale avant le séparateur des actions (dernier bloc de contenu : tags ou badge démo) */
+.mission > :nth-last-child(2) { margin-bottom: .6rem; }
 .tags li {
   font-family: var(--font-ui); font-weight: 700; font-size: .9rem; letter-spacing: .06em;
   padding: .2rem .75rem; border-radius: 999px;
