@@ -10,3 +10,7 @@ Thumbs.db
 node_modules/
 __pycache__/
 .pytest_cache/
+
+# Morceau protégé par le droit d'auteur : à déposer en local, ne pas pousser sur GitHub
+assets/audio/flower-in-a-hurricane.mp3
+assets/audio/flower-in-a-hurricane.wav

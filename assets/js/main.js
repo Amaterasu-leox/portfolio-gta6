@@ -705,6 +705,12 @@ function initModal() {
    - Volume modéré par défaut ; erreurs de chargement gérées sans rien casser
    ========================================================== */
 const AUDIO_VOLUME = 0.25;
+// Piste cible (fichiers à déposer en local, ignorés par Git). Le 1er format lisible est utilisé.
+// Chemins RELATIFS, casse exacte (GitHub Pages est sensible à la casse).
+const AUDIO_SOURCES = [
+  { src: "assets/audio/flower-in-a-hurricane.mp3", type: "audio/mpeg" },
+  { src: "assets/audio/flower-in-a-hurricane.wav", type: "audio/wav" }
+];
 let audioState = "idle";   // idle | playing | paused | error
 
 /** Met à jour le libellé et l'apparence du bouton (appelée aussi au changement de langue). */
@@ -734,8 +740,20 @@ function initAudio() {
   if (!audio || !btn) return;
   audio.volume = AUDIO_VOLUME;
 
+  // Sources injectées ici ; preload="none" (dans le HTML) évite tout téléchargement avant le clic.
+  let lastSource = null;
+  AUDIO_SOURCES.forEach(({ src, type }) => {
+    lastSource = document.createElement("source");
+    lastSource.src = src;
+    lastSource.type = type;
+    audio.appendChild(lastSource);
+  });
+
   // Fichier introuvable, réseau coupé, format non supporté…
+  // (l'événement "error" d'un <source> ne remonte pas : on écoute la dernière source,
+  //  donc seulement quand tous les formats ont échoué)
   audio.addEventListener("error", () => setAudioState("error"));
+  if (lastSource) lastSource.addEventListener("error", () => setAudioState("error"));
 
   btn.addEventListener("click", async () => {
     if (!audio.paused) {                       // lecture en cours -> pause

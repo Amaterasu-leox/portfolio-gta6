@@ -77,10 +77,10 @@ Toutes les couleurs, rayons et hauteurs récurrents sont des variables CSS décl
 
 ### Musique d'ambiance
 - Bouton **Lancer la musique / Pause** en bas à gauche, traduit FR/EN, avec mini-égaliseur animé pendant la lecture.
-- **Jamais de lecture automatique** : le son ne démarre qu'au clic. Le fichier (≈ 3 Mo) n'est même pas téléchargé avant (`preload="none"`).
+- **Jamais de lecture automatique** : le son ne démarre qu'au clic. Le fichier n'est même pas téléchargé avant (`preload="none"`).
 - Volume modéré par défaut (**0,25**, constante `AUDIO_VOLUME` dans `main.js`).
 - Si le fichier est introuvable ou non supporté, le bouton affiche « Audio indisponible — réessayer » et le reste du site continue de fonctionner ; un clic relance le chargement.
-- La musique est une boucle synthwave **originale générée par script** (voir [Crédits](#crédits)).
+- Le morceau est *Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Origin]* de **Justice**. Protégé par le droit d'auteur, `assets/audio/flower-in-a-hurricane.mp3` (ou `.wav`) est **ignoré par Git** (voir `.gitignore`) et doit être déposé en local ; les chemins sont déclarés dans `AUDIO_SOURCES` (`main.js`), le `.mp3` étant essayé avant le `.wav`. Sans ce fichier (par exemple sur GitHub Pages), le bouton affiche simplement « Audio indisponible — réessayer ».
 
 ### Effets visuels
 - Parallaxe légère du Hero, scanlines et halo néon, apparition progressive des sections au défilement (*reveal*), favicon SVG aux couleurs de LEO.VC.
@@ -98,7 +98,8 @@ portfolio-gta6/
     ├── js/
     │   └── main.js          # Traductions + toutes les interactions (voir ci-dessous)
     ├── audio/
-    │   └── vice-city-night-drive.wav  # Boucle synthwave d'ambiance (≈ 37 s, 3,1 Mo)
+    │   ├── flower-in-a-hurricane.mp3 / .wav   # Morceau de Justice (NON versionné, à ajouter en local)
+    │   └── vice-city-night-drive.wav          # Ancienne boucle synthwave (plus utilisée par le lecteur)
     └── img/
         ├── favicon.svg                # Logo LEO.VC
         ├── og-image.png               # Aperçu de partage 1200×630
@@ -166,7 +167,7 @@ node --check assets/js/main.js
 | Le détail d'un projet | `PROJECTS` dans `main.js` (nom, techno, liens) + clés `proj.<id>.*` du dictionnaire |
 | Une compétence | `index.html`, section Compétences + clé `skill.<id>` du dictionnaire |
 | Les couleurs | Variables `:root` dans `style.css` |
-| La musique | Remplacer le fichier dans `assets/audio/` et adapter l'attribut `src` de `<audio id="ambient-audio">` dans `index.html` (garder un chemin **relatif** et respecter la casse du nom de fichier : GitHub Pages y est sensible) |
+| La musique | Déposer le fichier dans `assets/audio/` (s'il est protégé, l'ajouter aussi au `.gitignore`) et adapter `AUDIO_SOURCES` dans `main.js` (garder un chemin **relatif** et respecter la casse du nom de fichier : GitHub Pages y est sensible) |
 | Le volume par défaut | `AUDIO_VOLUME` dans `main.js` (0 à 1) |
 | La boucle générée | Tempo, accords et mixage dans `tools/generate-ambience.js`, puis `node tools/generate-ambience.js` |
 | L'intensité des scanlines / du voile du Hero | `.hero__scan` et `.hero__content::before` dans `style.css` |
@@ -194,5 +195,5 @@ Le bouton de langue bascule uniquement entre `fr` et `en`. Pour ajouter une troi
 - Conception et code : **Léo Baskarane** — [github.com/Amaterasu-leox](https://github.com/Amaterasu-leox)
 - Inspiration visuelle : l'univers de *Grand Theft Auto VI* (Rockstar Games). Projet de fan sans lien officiel.
 - Le portrait de la fiche personnage est un artwork de *GTA VI* appartenant à Rockstar Games ; il est utilisé ici à titre purement illustratif. Pour une mise en ligne publique, privilégie une image dont tu détiens les droits.
-- Musique d'ambiance : boucle synthwave **originale**, composée et synthétisée par `tools/generate-ambience.js` (aucun échantillon ni morceau tiers). Elle est placée dans le domaine public (**CC0**) : aucune attribution requise. Si tu la remplaces par un morceau externe, vérifie sa licence et ajoute l'attribution ici si elle l'exige.
+- Musique d'ambiance : *Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Origin]* — © Justice / ayants droit. Fichier non redistribué dans ce dépôt (ignoré par Git) ; usage local à titre illustratif. Pour une mise en ligne publique, vérifie les droits ou utilise une musique libre. L'ancienne boucle `vice-city-night-drive.wav` (générée par `tools/generate-ambience.js`, **CC0**) reste dans le dépôt mais n'est plus utilisée.
 - Polices : [Bebas Neue](https://fonts.google.com/specimen/Bebas+Neue), [Rajdhani](https://fonts.google.com/specimen/Rajdhani) et [Inter](https://fonts.google.com/specimen/Inter) via Google Fonts (licence OFL).

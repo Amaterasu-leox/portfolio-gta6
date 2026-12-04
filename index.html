@@ -321,9 +321,10 @@
   </dialog>
 
   <!-- Musique d'ambiance : jamais lancée automatiquement, uniquement au clic sur le bouton.
-       preload="none" : le fichier (≈ 3 Mo) n'est téléchargé qu'à la première lecture.
+       preload="none" : le fichier n'est téléchargé qu'à la première lecture.
+       Morceau protégé (Justice) : sources (.mp3 puis .wav) injectées par initAudio() dans main.js ; fichiers ignorés par Git (.gitignore) ; s'il est absent, le bouton affiche l'état d'erreur.
        Chemin RELATIF : fonctionne à la racine comme sous /portfolio-gta6/ sur GitHub Pages. -->
-  <audio id="ambient-audio" src="assets/audio/vice-city-night-drive.wav" loop preload="none"></audio>
+  <audio id="ambient-audio" loop preload="none"></audio>
   <button class="audio-btn" id="audio-toggle" type="button">
     <svg class="audio-btn__icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
       <path class="i-play" d="M8 5v14l11-7z"/>
