@@ -4,6 +4,8 @@ Portfolio de développeur back-end Python inspiré de l'ambiance **Vice City / G
 
 Site 100 % statique : **HTML5, CSS3 et JavaScript natif**. Aucune dépendance, aucun framework, aucune étape de build.
 
+🌐 **Site en ligne** : <https://amaterasu-leox.github.io/portfolio-gta6/>
+
 ## Sommaire
 
 - [Le concept Vice City](#le-concept-vice-city)
