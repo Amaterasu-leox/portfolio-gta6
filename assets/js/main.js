@@ -754,29 +754,41 @@ function initAudio() {
   if (!audio || !btn) return;
   audio.volume = AUDIO_VOLUME;
 
-  // Sources injectées ici ; preload="none" (dans le HTML) évite tout téléchargement avant le clic.
-  let lastSource = null;
-  AUDIO_SOURCES.forEach(({ src, type }) => {
-    lastSource = document.createElement("source");
-    lastSource.src = src;
-    lastSource.type = type;
-    audio.appendChild(lastSource);
-  });
+  // preload="none" (dans le HTML) : rien n'est téléchargé avant le clic.
+  // Les sources sont essayées UNE PAR UNE avec src + play() : si une source échoue (404, serveur qui
+  // renvoie une page HTML à la place du fichier, format illisible…), on passe à la suivante.
+  // Un jeu de <source> ne le garantit pas : une fois un fichier "trouvé", un échec de décodage
+  // bloque la lecture sans essayer les sources suivantes.
+  let index = 0;       // source actuellement retenue
+  let loaded = false;  // audio.src est posé
 
-  // Fichier introuvable, réseau coupé, format non supporté…
-  // (l'événement "error" d'un <source> ne remonte pas : on écoute la dernière source,
-  //  donc seulement quand tous les formats ont échoué)
-  // Un <source> en échec (ex. .mp3 absent) n'est PAS une erreur : le navigateur passe à la suivante.
-  // Les détails vont dans la console pour diagnostiquer (404, MIME, format…).
-  const fail = (why) => {
-    console.warn("[audio] indisponible :", why, "| source :", audio.currentSrc || "(aucune)",
-      "| networkState :", audio.networkState, "| code :", audio.error ? audio.error.code : "-");
+  /** Charge et lance la lecture en essayant chaque source à partir de `index`. */
+  async function playFromSources() {
+    let lastErr = null;
+    for (; index < AUDIO_SOURCES.length; index++) {
+      const { src } = AUDIO_SOURCES[index];
+      if (!loaded || !audio.src.endsWith(src)) { audio.src = src; audio.load(); loaded = true; }
+      try {
+        await audio.play();
+        return;                                               // succès : `index` reste sur la bonne source
+      } catch (err) {
+        if (err && (err.name === "AbortError" || err.name === "NotAllowedError")) throw err;
+        lastErr = err;
+        console.info("[audio] source ignorée (essai suivant) :", src, "-", err && err.name);
+      }
+    }
+    index = 0; loaded = false;                                // prochain essai : tout reprendre
+    throw lastErr || new Error("aucune source audio");
+  }
+
+  // Erreur en cours de lecture (réseau coupé, fichier corrompu…). Pendant le chargement initial,
+  // c'est playFromSources() qui gère les échecs : on ne les compte pas deux fois.
+  let busy = false;    // évite les play() concurrents (double clic / double tap)
+  audio.addEventListener("error", () => {
+    if (busy) return;
+    console.warn("[audio] erreur du lecteur | source :", audio.currentSrc, "| code :", audio.error && audio.error.code);
+    index = 0; loaded = false;
     setAudioState("error");
-  };
-  audio.addEventListener("error", () => fail("erreur du lecteur"));
-  if (lastSource) lastSource.addEventListener("error", () => fail("toutes les sources ont échoué"));
-  audio.querySelectorAll("source").forEach((s) => {
-    if (s !== lastSource) s.addEventListener("error", () => console.info("[audio] source ignorée (essai suivant) :", s.src));
   });
 
   // Le bouton suit l'état réel du lecteur : touches multimédia, écran verrouillé,
@@ -784,7 +796,6 @@ function initAudio() {
   audio.addEventListener("playing", () => { if (audioState !== "playing") setAudioState("playing"); });
   audio.addEventListener("pause", () => { if (audioState === "playing") setAudioState("paused"); });
 
-  let busy = false;   // évite les play() concurrents (double clic / double tap)
   btn.addEventListener("click", async () => {
     if (busy) return;
     if (!audio.paused) {                       // lecture en cours (ou démarrage) -> pause
@@ -794,13 +805,12 @@ function initAudio() {
     }
     busy = true;
     try {
-      if (audioState === "error") audio.load(); // nouvel essai après une erreur
-      await audio.play();
+      await playFromSources();
       setAudioState("playing");
     } catch (err) {
       if (err && err.name === "AbortError") return;           // play() interrompu par un pause()/load()
-      // NotAllowedError : lecture refusée par le navigateur ; autre : fichier illisible
-      console.warn("[audio] play() refusé :", err && err.name, err && err.message);
+      // NotAllowedError : lecture refusée par le navigateur ; autre : aucune source lisible
+      console.warn("[audio] lecture impossible :", err && err.name, err && err.message);
       setAudioState(err && err.name === "NotAllowedError" ? "paused" : "error");
     } finally {
       busy = false;
