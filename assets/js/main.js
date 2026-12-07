@@ -720,7 +720,10 @@ const AUDIO_VOLUME = 0.25;
 // Chemins RELATIFS, casse exacte (GitHub Pages est sensible à la casse).
 const AUDIO_SOURCES = [
   { src: "assets/audio/flower-in-a-hurricane.mp3", type: "audio/mpeg" },
-  { src: "assets/audio/flower-in-a-hurricane.wav", type: "audio/wav" }
+  { src: "assets/audio/flower-in-a-hurricane.wav", type: "audio/wav" },
+  // Repli versionné (CC0) : le morceau protégé est ignoré par Git, donc absent de GitHub Pages.
+  // Sans ce repli, le bouton affichait « Audio indisponible » en ligne.
+  { src: "assets/audio/vice-city-night-drive.wav", type: "audio/wav" }
 ];
 let audioState = "idle";   // idle | playing | paused | error
 
@@ -763,8 +766,18 @@ function initAudio() {
   // Fichier introuvable, réseau coupé, format non supporté…
   // (l'événement "error" d'un <source> ne remonte pas : on écoute la dernière source,
   //  donc seulement quand tous les formats ont échoué)
-  audio.addEventListener("error", () => setAudioState("error"));
-  if (lastSource) lastSource.addEventListener("error", () => setAudioState("error"));
+  // Un <source> en échec (ex. .mp3 absent) n'est PAS une erreur : le navigateur passe à la suivante.
+  // Les détails vont dans la console pour diagnostiquer (404, MIME, format…).
+  const fail = (why) => {
+    console.warn("[audio] indisponible :", why, "| source :", audio.currentSrc || "(aucune)",
+      "| networkState :", audio.networkState, "| code :", audio.error ? audio.error.code : "-");
+    setAudioState("error");
+  };
+  audio.addEventListener("error", () => fail("erreur du lecteur"));
+  if (lastSource) lastSource.addEventListener("error", () => fail("toutes les sources ont échoué"));
+  audio.querySelectorAll("source").forEach((s) => {
+    if (s !== lastSource) s.addEventListener("error", () => console.info("[audio] source ignorée (essai suivant) :", s.src));
+  });
 
   // Le bouton suit l'état réel du lecteur : touches multimédia, écran verrouillé,
   // appel entrant ou pause système sur mobile changent la lecture sans passer par notre clic.
@@ -787,9 +800,64 @@ function initAudio() {
     } catch (err) {
       if (err && err.name === "AbortError") return;           // play() interrompu par un pause()/load()
       // NotAllowedError : lecture refusée par le navigateur ; autre : fichier illisible
+      console.warn("[audio] play() refusé :", err && err.name, err && err.message);
       setAudioState(err && err.name === "NotAllowedError" ? "paused" : "error");
     } finally {
       busy = false;
+    }
+  });
+}
+
+/* ==========================================================
+   Raccourcis clavier + easter egg
+   - Échap : déjà géré (<dialog> natif, menu mobile, infobulles) : rien à ajouter ici
+   - Espace : lecture / pause de la musique (sauf si un champ ou un bouton a le focus)
+   - Saisie de VICECITY : notification façon code de triche GTA
+   ========================================================== */
+const CHEAT_CODE = "VICECITY";
+const CHEAT_MESSAGE = "CHEAT ACTIVATED — RESPECT +";
+
+function initShortcuts() {
+  const audioBtn = document.getElementById("audio-toggle");
+  // Éléments qui gèrent déjà l'espace ou la saisie : on ne touche à rien
+  const INTERACTIVE = "input, textarea, select, button, a[href], summary, [contenteditable], [role='button']";
+  const isTyping = (el) => !!el && !!el.closest && !!el.closest("input, textarea, select, [contenteditable]");
+
+  let toast = null, hideTimer = 0;
+  const showCheat = () => {
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.className = "cheat-toast";
+      toast.setAttribute("role", "status");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = CHEAT_MESSAGE;      // réécrit pour que le lecteur d'écran l'annonce à chaque fois
+    void toast.offsetWidth;                 // relance la transition si déjà visible
+    toast.classList.add("is-visible");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => toast.classList.remove("is-visible"), 3200);
+  };
+
+  let typed = "";
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+
+    // Espace : lecture / pause
+    if (e.code === "Space" || e.key === " ") {
+      if (e.repeat || !audioBtn) return;
+      if (e.target.closest && e.target.closest(INTERACTIVE)) return;
+      if (document.querySelector("dialog[open]")) return;   // pas de musique « derrière » une modale
+      e.preventDefault();                                   // pas de défilement de la page
+      audioBtn.click();                                     // même chemin que le clic : gestion d'erreur incluse
+      return;
+    }
+
+    // Easter egg : on n'écoute pas pendant la saisie dans un champ
+    if (isTyping(e.target) || e.key.length !== 1) return;
+    typed = (typed + e.key.toUpperCase()).slice(-CHEAT_CODE.length);
+    if (typed === CHEAT_CODE) {
+      typed = "";
+      showCheat();
     }
   });
 }
@@ -806,6 +874,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // L'audio est un bonus : s'il échoue, le reste du site doit continuer à fonctionner
   try { initAudio(); } catch (_) { /* ignoré */ }
   initCopyEmail();
+  initShortcuts();
 
   const toggle = document.getElementById("lang-toggle");
   if (toggle) {

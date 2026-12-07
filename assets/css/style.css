@@ -113,6 +113,21 @@ ul { list-style: none; }
 .audio-btn.is-error { border-color: var(--coral); color: #FF8A8A; }
 .audio-btn.is-error .audio-btn__icon { color: var(--coral); }
 
+/* Easter egg : notification façon code de triche GTA (ne capte jamais les clics) */
+.cheat-toast {
+  position: fixed; top: calc(var(--nav-h) + 1rem); left: 50%; z-index: 120;
+  max-width: calc(100vw - 2rem); padding: .6rem 1.4rem; text-align: center;
+  font-family: var(--font-title); font-size: clamp(1.1rem, 4.5vw, 1.7rem); letter-spacing: .1em;
+  color: #FFF4E6; background: rgba(13, 11, 20, .9);
+  border: 1px solid var(--magenta); border-left: 4px solid var(--gold); border-radius: 6px;
+  text-shadow: 0 0 8px rgba(255, 204, 112, .8), 0 0 18px rgba(200, 80, 192, .8);
+  box-shadow: var(--glow-magenta);
+  pointer-events: none;
+  opacity: 0; visibility: hidden; transform: translate(-50%, -12px);
+  transition: opacity .3s, transform .3s, visibility 0s linear .3s;
+}
+.cheat-toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .3s, transform .3s, visibility 0s; }
+
 /* Apparition au défilement (reveal) : JS ajoute .reveal puis .is-visible */
 .reveal { opacity: 0; }
 .reveal.is-visible {
