@@ -298,10 +298,11 @@
 
   <!-- Détails d'un projet : rempli par main.js -->
   <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <!-- Bouton hors du panneau défilant : toujours visible, même quand le contenu défile -->
+    <button class="modal__close" id="modal-close" type="button" aria-label="Fermer la fenêtre" data-i18n-aria="modal.close">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <div class="modal__panel">
-      <button class="modal__close" id="modal-close" type="button" aria-label="Fermer la fenêtre" data-i18n-aria="modal.close">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
       <p class="modal__status" id="modal-status"></p>
       <h2 class="modal__title" id="modal-title"></h2>
       <ul class="tags" id="modal-tags"></ul>

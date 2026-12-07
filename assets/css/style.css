@@ -204,7 +204,7 @@ ul { list-style: none; }
 /* ---------- 4. Hero ---------- */
 .hero {
   position: relative; overflow: hidden;
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100svh;   /* svh : pas de saut avec la barre d'adresse mobile */
   display: flex; align-items: center; justify-content: center;
   text-align: center;
   padding: calc(var(--nav-h) + 2rem) 1.5rem 6rem;
@@ -360,7 +360,8 @@ ul { list-style: none; }
 }
 
 /* ---------- 7. Missions ---------- */
-.missions { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+/* min(…, 100%) : sur 320 px, une colonne ne dépasse jamais la largeur disponible */
+.missions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.5rem; }
 .mission {
   position: relative; display: flex; flex-direction: column; gap: .8rem;
   padding: 1.8rem; border-radius: var(--radius);
@@ -503,22 +504,23 @@ ul { list-style: none; }
 body.is-modal { overflow: hidden; }
 .modal {
   border: 0; padding: 0; margin: auto; background: transparent; color: var(--text);
-  width: min(720px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: visible;
+  width: min(720px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow: visible;
 }
 .modal::backdrop { background: rgba(13, 11, 20, .82); backdrop-filter: blur(4px); }
 .modal[open] { animation: modal-in .25s ease; }
 @keyframes modal-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
 .modal__panel {
-  position: relative; max-height: calc(100vh - 2rem); overflow-y: auto;
+  position: relative; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow-y: auto;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
   padding: 2.2rem; border-radius: var(--radius);
   background: #130F22; border: 1px solid rgba(255, 107, 107, .55);
   box-shadow: var(--glow-coral), 0 24px 60px rgba(0, 0, 0, .6);
   display: flex; flex-direction: column; gap: 1.1rem;
 }
 .modal__close {
-  position: absolute; top: .9rem; right: .9rem; width: 40px; height: 40px;
+  position: absolute; top: .6rem; right: .6rem; z-index: 2; width: 44px; height: 44px;
   display: grid; place-items: center; cursor: pointer;
-  background: transparent; color: var(--text); border: 1px solid var(--magenta); border-radius: 50%;
+  background: #130F22; color: var(--text); border: 1px solid var(--magenta); border-radius: 50%;
   transition: box-shadow .2s, color .2s;
 }
 .modal__close:hover { box-shadow: var(--glow-magenta); color: var(--gold); }
@@ -537,7 +539,7 @@ body.is-modal { overflow: hidden; }
 
 /* ---------- 8b. Contact ---------- */
 .contact__intro { color: #D6CEEA; margin: -1rem 0 2rem; }
-.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1.5rem; }
 .contact__card {
   display: flex; flex-direction: column; gap: .3rem; align-items: flex-start;
   padding: 1.6rem; border-radius: var(--radius); text-align: left;
@@ -620,10 +622,30 @@ body.is-modal { overflow: hidden; }
   .skills { grid-template-columns: repeat(3, 1fr); flex: none; }
 }
 @media (max-width: 480px) {
+  .section { padding: 4.5rem 1rem; }
+  .profile { padding: 1.25rem; gap: 1.5rem; }
   .profile__stats { grid-template-columns: 1fr; }
-  .modal__panel { padding: 1.4rem; }
+  .mission { padding: 1.4rem; }
+  .skill-group { padding: 1.2rem; }
+  .contact__card { padding: 1.3rem; }
+  .contact__value { font-size: 1.15rem; }
+  .modal { width: calc(100vw - 1rem); max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); }
+  .modal__panel { padding: 3.4rem 1.2rem 1.4rem; max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); }
+  .modal__title { padding-right: 0; }
+  .modal__links .btn { width: 100%; text-align: center; }
   .footer__inner { grid-template-columns: 1fr; }
 }
+
+/* Zones tactiles : 44 px minimum sur écrans tactiles / mobiles (FR et EN) */
+@media (max-width: 800px), (pointer: coarse) {
+  .filter, .mission__more, .mission__demo, .lang-btn { min-height: 44px; }
+  .filter, .mission__more, .mission__demo { display: inline-flex; align-items: center; }
+  .lang-btn { padding: .3rem 1rem; }
+  .footer__nav { gap: 0; }
+  .footer__nav a, .footer__github { display: inline-flex; align-items: center; min-height: 44px; }
+  .btn { min-height: 44px; }
+}
+button, .btn, .filter { touch-action: manipulation; }   /* pas de délai ni de zoom au double tap */
 
 /* Boutons flottants sur mobile (< 640px) : décalés du bord (encoche / barre d'accueil comprises),
    jamais l'un sur l'autre, et le bas de page leur laisse la place pour ne rien masquer. */

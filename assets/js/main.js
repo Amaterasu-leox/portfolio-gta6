@@ -676,26 +676,37 @@ function initModal() {
     return;
   }
   let lastTrigger = null;
+  let downOnBackdrop = false;
 
   openers.forEach((btn) => {
     btn.addEventListener("click", () => {
       lastTrigger = btn;
       renderModal(btn.dataset.open);
       dlg.querySelector(".modal__panel").scrollTop = 0;
-      document.body.classList.add("is-modal");
-      dlg.showModal();                      // le focus va sur le bouton Fermer
+      try {
+        dlg.showModal();                    // le focus va sur le bouton Fermer
+        document.body.classList.add("is-modal");
+      } catch (_) {
+        document.body.classList.remove("is-modal");   // jamais de page bloquée si l'ouverture échoue
+      }
     });
   });
 
   document.getElementById("modal-close").addEventListener("click", () => dlg.close());
 
-  // Clic sur le fond (::backdrop) : la cible est le <dialog> lui-même
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  // Clic sur le fond (::backdrop) : la cible est le <dialog> lui-même.
+  // L'appui ET le relâchement doivent avoir lieu sur le fond : sélectionner du texte
+  // dans la fenêtre puis relâcher en dehors ne la ferme pas.
+  dlg.addEventListener("pointerdown", (e) => { downOnBackdrop = e.target === dlg; });
+  dlg.addEventListener("click", (e) => {
+    if (e.target === dlg && downOnBackdrop) dlg.close();
+    downOnBackdrop = false;
+  });
 
   // Échap, bouton ou fond : tous passent par l'événement close
   dlg.addEventListener("close", () => {
     document.body.classList.remove("is-modal");
-    if (lastTrigger) lastTrigger.focus();   // le focus revient sur la carte d'origine
+    if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus();   // le focus revient sur la carte d'origine
   });
 }
 
@@ -755,19 +766,30 @@ function initAudio() {
   audio.addEventListener("error", () => setAudioState("error"));
   if (lastSource) lastSource.addEventListener("error", () => setAudioState("error"));
 
+  // Le bouton suit l'état réel du lecteur : touches multimédia, écran verrouillé,
+  // appel entrant ou pause système sur mobile changent la lecture sans passer par notre clic.
+  audio.addEventListener("playing", () => { if (audioState !== "playing") setAudioState("playing"); });
+  audio.addEventListener("pause", () => { if (audioState === "playing") setAudioState("paused"); });
+
+  let busy = false;   // évite les play() concurrents (double clic / double tap)
   btn.addEventListener("click", async () => {
-    if (!audio.paused) {                       // lecture en cours -> pause
+    if (busy) return;
+    if (!audio.paused) {                       // lecture en cours (ou démarrage) -> pause
       audio.pause();
       setAudioState("paused");
       return;
     }
+    busy = true;
     try {
       if (audioState === "error") audio.load(); // nouvel essai après une erreur
       await audio.play();
       setAudioState("playing");
     } catch (err) {
       if (err && err.name === "AbortError") return;           // play() interrompu par un pause()/load()
+      // NotAllowedError : lecture refusée par le navigateur ; autre : fichier illisible
       setAudioState(err && err.name === "NotAllowedError" ? "paused" : "error");
+    } finally {
+      busy = false;
     }
   });
 }
