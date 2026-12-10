@@ -52,6 +52,22 @@ ul { list-style: none; }
 }
 :focus:not(:focus-visible) { outline: none; }
 
+/* Lien d'évitement : hors écran par défaut, bien visible au focus clavier (au-dessus de la barre fixe) */
+.skip-link {
+  position: fixed; top: .75rem; left: .75rem; z-index: 200;
+  padding: .75rem 1.25rem; border-radius: 999px;
+  font-family: var(--font-ui); font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: #1a0f1f; background: var(--gold); border: 2px solid var(--bg);
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+  outline: 3px solid var(--text); outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--magenta), 0 0 24px rgba(255, 204, 112, .7);
+}
+/* Cible du lien d'évitement : focus programmatique, pas d'anneau sur toute la page */
+main:focus-visible { outline: none; box-shadow: none; }
+
 /* Barre de progression de lecture */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 110; pointer-events: none; }
 .progress__bar {

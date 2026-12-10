@@ -7,6 +7,7 @@
 
 const translations = {
   fr: {
+    "skip.link": "Aller au contenu",
     "nav.profile": "Profil",
     "nav.missions": "Missions",
     "nav.skills": "Compétences",
@@ -137,6 +138,7 @@ const translations = {
   },
 
   en: {
+    "skip.link": "Skip to content",
     "nav.profile": "Profile",
     "nav.missions": "Missions",
     "nav.skills": "Skills",

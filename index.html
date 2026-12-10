@@ -31,9 +31,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0D0B14">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210">
+  <!-- Données structurées schema.org (Person) : valeurs identiques au contenu visible de la page -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Léo Baskarane",
+    "alternateName": "The Backend Kid",
+    "jobTitle": "Développeur Back-End Python / Full-Stack Junior",
+    "description": "Développeur passionné par Python et le web : APIs robustes, bases de données et interfaces soignées.",
+    "url": "https://amaterasu-leox.github.io/portfolio-gta6/",
+    "image": "https://amaterasu-leox.github.io/portfolio-gta6/assets/img/og-image.png",
+    "email": "mailto:baskaraneleo@forcefabric.com",
+    "sameAs": ["https://github.com/Amaterasu-leox"],
+    "knowsAbout": ["Python", "FastAPI", "MySQL", "HTML", "CSS", "JavaScript", "GitHub"]
+  }
+  </script>
 </head>
 <body>
+
+  <!-- Lien d'évitement : premier élément focusable, visible uniquement au focus clavier -->
+  <a class="skip-link" href="#main" data-i18n="skip.link">Aller au contenu</a>
 
   <!-- Barre de progression de lecture -->
   <div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
@@ -65,7 +84,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
@@ -349,6 +368,6 @@
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
   </button>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=20261210" defer></script>
 </body>
 </html>
