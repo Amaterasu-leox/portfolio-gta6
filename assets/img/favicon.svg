@@ -9,7 +9,7 @@
   <rect width="64" height="64" rx="14" fill="#0D0B14"/>
   <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#C850C0" stroke-opacity=".6" stroke-width="3"/>
   <!-- L de LEO -->
-  <path d="M14 10h11v34h19v10H14z" fill="url(#g)"/>
+  <path d="M9 8h14v36h20v12H9z" fill="url(#g)"/>
   <!-- point de .VC -->
-  <circle cx="54" cy="49" r="5" fill="#FF6B6B"/>
+  <circle cx="52.5" cy="49.5" r="6.5" fill="#FF6B6B"/>
 </svg>

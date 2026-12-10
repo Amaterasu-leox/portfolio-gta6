@@ -180,6 +180,9 @@ main:focus-visible { outline: none; box-shadow: none; }
   border-bottom: 1px solid rgba(200, 80, 192, .3);
 }
 .nav__logo { font-family: var(--font-title); font-size: 1.7rem; letter-spacing: .06em; }
+/* Logo de l'en-tête agrandi (le logo du footer garde 1.7rem) ; line-height 1 : n'agrandit pas la barre de 68 px */
+.nav .nav__logo { font-size: 2.2rem; line-height: 1; white-space: nowrap; flex: none; }
+@media (max-width: 480px) { .nav .nav__logo { font-size: 2rem; } }
 .nav__logo span { color: var(--coral); text-shadow: var(--glow-coral); animation: neon-pulse 4s ease-in-out infinite; }
 @keyframes neon-pulse {
   0%, 100% { text-shadow: 0 0 12px rgba(255, 107, 107, .45); }
