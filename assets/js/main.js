@@ -573,7 +573,7 @@ function applyFilter() {
     card.classList.toggle("is-filtered-out", !match);
     if (!match) return;
     shown++;
-    if (wasHidden) {                       // petite animation de ré-apparition
+    if (wasHidden && !REDUCED_MOTION.matches) {   // petite animation de ré-apparition (jamais en reduced-motion)
       card.classList.add("pop-in");
       card.addEventListener("animationend", () => card.classList.remove("pop-in"), { once: true });
     }
