@@ -50,8 +50,9 @@ const translations = {
     "missions.details": "Voir le détail",
     "missions.filter": "Filtrer par techno",
     "filter.all": "Tous",
-    "missions.count_one": "{n} mission affichée",
-    "missions.count_other": "{n} missions affichées",
+    "missions.count_one": "{n} / {total} mission affichée",
+    "missions.count_other": "{n} / {total} missions affichées",
+    "filter.reset": "Tout afficher",
     "status.done": "Terminé",
     "status.wip": "En cours",
     "status.supervised": "Projet encadré",
@@ -181,8 +182,9 @@ const translations = {
     "missions.details": "View details",
     "missions.filter": "Filter by tech",
     "filter.all": "All",
-    "missions.count_one": "{n} mission shown",
-    "missions.count_other": "{n} missions shown",
+    "missions.count_one": "{n} / {total} mission shown",
+    "missions.count_other": "{n} / {total} missions shown",
+    "filter.reset": "Show all",
     "status.done": "Done",
     "status.wip": "In progress",
     "status.supervised": "Supervised project",
@@ -582,7 +584,11 @@ function applyFilter() {
   });
 
   const count = document.getElementById("filters-count");
-  if (count) count.textContent = t(shown === 1 ? "missions.count_one" : "missions.count_other").replace("{n}", shown);
+  if (count) count.textContent = t(shown === 1 ? "missions.count_one" : "missions.count_other").replace("{n}", shown).replace("{total}", cards.length);
+
+  // « Tout afficher » : visible uniquement quand un filtre est actif
+  const reset = document.getElementById("filters-reset");
+  if (reset) reset.hidden = currentFilter === "all";
 }
 
 function initFilters() {
@@ -597,6 +603,12 @@ function initFilters() {
       });
       applyFilter();
     });
+  });
+
+  const reset = document.getElementById("filters-reset");
+  if (reset) reset.addEventListener("click", () => {
+    const all = buttons.find((b) => b.dataset.filter === "all");
+    if (all) { all.click(); all.focus(); }   // le bouton se masque : on rend le focus au filtre « Tous »
   });
 }
 

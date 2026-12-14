@@ -454,7 +454,16 @@ main:focus-visible { outline: none; box-shadow: none; }
 .filter.is-active, .filter[aria-pressed="true"] {
   background: var(--gradient); color: #1a0f1f; border-color: transparent; box-shadow: var(--glow-coral);
 }
-.filters__count { font-size: .9rem; color: var(--text-muted); margin-bottom: 1.5rem; min-height: 1.4em; }
+.filters__status { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-bottom: 1.5rem; }
+.filters__count { font-size: .9rem; color: var(--text-muted); min-height: 1.4em; }
+.filters__reset {
+  font-family: var(--font-ui); font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
+  padding: .2rem .85rem; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--gold); border: 1px dashed var(--gold);
+  transition: background .2s, color .2s, box-shadow .2s, transform .2s;
+}
+.filters__reset:hover { background: var(--gold); color: #1a0f1f; box-shadow: 0 0 14px rgba(255, 204, 112, .5); transform: translateY(-2px); }
+.filters__reset[hidden] { display: none; }   /* sinon display: inline-flex (mobile) l'emporte sur [hidden] */
 .mission.is-filtered-out { display: none; }
 .mission.pop-in { animation: pop-in .35s ease backwards; }
 @keyframes pop-in { from { opacity: 0; transform: scale(.96); } }
@@ -689,8 +698,8 @@ body.is-modal { overflow: hidden; }
 
 /* Zones tactiles : 44 px minimum sur écrans tactiles / mobiles (FR et EN) */
 @media (max-width: 800px), (pointer: coarse) {
-  .filter, .mission__more, .mission__demo, .lang-btn { min-height: 44px; }
-  .filter, .mission__more, .mission__demo { display: inline-flex; align-items: center; }
+  .filter, .filters__reset, .mission__more, .mission__demo, .lang-btn { min-height: 44px; }
+  .filter, .filters__reset, .mission__more, .mission__demo { display: inline-flex; align-items: center; }
   .lang-btn { padding: .3rem 1rem; }
   .footer__nav { gap: 0; }
   .footer__nav a, .footer__github { display: inline-flex; align-items: center; min-height: 44px; }
