@@ -68,6 +68,14 @@ ul { list-style: none; }
 /* Cible du lien d'évitement : focus programmatique, pas d'anneau sur toute la page */
 main:focus-visible { outline: none; box-shadow: none; }
 
+/* Hero : le bas du dégradé devient corail, où l'anneau doré se perd. On garde l'anneau global
+   et on l'entoure d'un halo sombre (drop-shadow suit aussi l'outline, sans toucher aux box-shadow existants). */
+.hero a:focus-visible,
+.hero button:focus-visible,
+.hero [tabindex]:focus-visible {
+  filter: drop-shadow(0 0 2px rgba(13, 11, 20, .95)) drop-shadow(0 0 6px rgba(13, 11, 20, .75));
+}
+
 /* Barre de progression de lecture */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 110; pointer-events: none; }
 .progress__bar {
@@ -313,7 +321,7 @@ main:focus-visible { outline: none; box-shadow: none; }
 }
 .hero__subtitle {
   max-width: 720px; margin: 0 auto 2rem; color: #FFF4E6; font-weight: 500;
-  text-shadow: 0 1px 3px rgba(13, 11, 20, .9), 0 2px 14px rgba(13, 11, 20, .8);
+  text-shadow: 0 1px 3px rgba(13, 11, 20, .9), 0 2px 14px rgba(13, 11, 20, .8), 0 0 28px rgba(13, 11, 20, .6);
   text-wrap: balance;   /* répartit les lignes : plus de mot isolé en fin de phrase */
 }
 .hero__cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
@@ -484,7 +492,8 @@ main:focus-visible { outline: none; box-shadow: none; }
 }
 .tags li:hover {
   transform: translateY(-2px);
-  background: var(--magenta); color: #1a0f1f; border-color: var(--magenta);
+  /* Magenta légèrement éclairci + texte quasi noir : ~6:1 au lieu de 4,7:1 */
+  background: #D663CF; color: #0D0B14; border-color: #D663CF;
   box-shadow: var(--glow-magenta);
 }
 /* Badge « Démo live » : pastille néon verte (même teinte que « Terminé » / point de statut) */
