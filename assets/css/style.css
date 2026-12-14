@@ -137,6 +137,17 @@ main:focus-visible { outline: none; box-shadow: none; }
 .audio-btn.is-error { border-color: var(--coral); color: #FF8A8A; }
 .audio-btn.is-error .audio-btn__icon { color: var(--coral); }
 
+/* Lien discret vers le morceau officiel : au-dessus du bouton audio (sa largeur varie selon la langue et l'état) */
+.audio-original {
+  position: fixed; left: 1.2rem; bottom: calc(1.2rem + 46px + .5rem); z-index: 95;
+  font-family: var(--font-ui); font-weight: 700; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: .2rem .7rem; border-radius: 999px;
+  color: var(--text-muted); background: rgba(13, 11, 20, .85); backdrop-filter: blur(6px);
+  border: 1px solid rgba(200, 80, 192, .45);
+  transition: color .2s, border-color .2s, box-shadow .2s;
+}
+.audio-original:hover { color: var(--gold); border-color: var(--magenta); box-shadow: var(--glow-magenta); }
+
 /* Easter egg : notification façon code de triche GTA (ne capte jamais les clics) */
 .cheat-toast {
   position: fixed; top: calc(var(--nav-h) + 1rem); left: 50%; z-index: 120;
@@ -719,6 +730,11 @@ button, .btn, .filter { touch-action: manipulation; }   /* pas de délai ni de z
     max-width: calc(100vw - 2 * max(.8rem, env(safe-area-inset-left)) - 44px - .6rem);
     /* pastille ronde (le libellé reste lu par les lecteurs d'écran), sauf en cas d'erreur */
     width: 44px; padding: 0; justify-content: center; gap: .4rem;
+  }
+  .audio-original {
+    left: max(.8rem, env(safe-area-inset-left));
+    bottom: calc(max(.8rem, env(safe-area-inset-bottom)) + 44px + .5rem);
+    min-height: 32px; display: inline-flex; align-items: center;
   }
   .audio-btn:not(.is-error) .audio-btn__label {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;

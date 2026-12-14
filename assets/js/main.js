@@ -121,6 +121,7 @@ const translations = {
 
     "audio.play": "Lancer la musique",
     "audio.pause": "Pause",
+    "audio.original": "Écouter l'original",
     "audio.error": "Audio indisponible — réessayer",
     "audio.status_on": "Musique d'ambiance en lecture",
     "audio.status_off": "Musique d'ambiance en pause",
@@ -253,6 +254,7 @@ const translations = {
 
     "audio.play": "Play music",
     "audio.pause": "Pause",
+    "audio.original": "Listen to original",
     "audio.error": "Audio unavailable — retry",
     "audio.status_on": "Ambient music playing",
     "audio.status_off": "Ambient music paused",
