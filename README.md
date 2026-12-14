@@ -83,8 +83,8 @@ Toutes les couleurs, rayons et hauteurs récurrents sont des variables CSS décl
 - Bouton **Lancer la musique / Pause** en bas à gauche, traduit FR/EN, avec mini-égaliseur animé pendant la lecture.
 - **Jamais de lecture automatique** : le son ne démarre qu'au clic. Le fichier n'est même pas téléchargé avant (`preload="none"`).
 - Volume modéré par défaut (**0,25**, constante `AUDIO_VOLUME` dans `main.js`).
-- Si le fichier est introuvable ou non supporté, le bouton affiche « Audio indisponible — réessayer » et le reste du site continue de fonctionner ; un clic relance le chargement.
-- Le morceau est *Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Origin]* de **Justice**. Protégé par le droit d'auteur, `assets/audio/flower-in-a-hurricane.mp3` (ou `.wav`) est **ignoré par Git** (voir `.gitignore`) et doit être déposé en local ; les chemins sont déclarés dans `AUDIO_SOURCES` (`main.js`), le `.mp3` étant essayé avant le `.wav`. Sans ce fichier (par exemple sur GitHub Pages), le bouton affiche simplement « Audio indisponible — réessayer ».
+- Les sources sont essayées dans l'ordre ; si aucune n'est lisible, le bouton affiche « Audio indisponible — réessayer » et le reste du site continue de fonctionner ; un clic relance le chargement.
+- Le morceau est *Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Origin]* de **Justice**. Protégé par le droit d'auteur, `assets/audio/flower-in-a-hurricane.mp3` (ou `.wav`) est **ignoré par Git** (voir `.gitignore`) et doit être déposé en local ; les chemins sont déclarés dans `AUDIO_SOURCES` (`main.js`), le `.mp3` étant essayé avant le `.wav`. **Repli automatique** : si aucune de ces pistes locales n'est présente (par exemple sur GitHub Pages), le lecteur bascule sur `assets/audio/vice-city-night-drive.wav`, une boucle synthwave **CC0** versionnée dans le dépôt (3ᵉ entrée de `AUDIO_SOURCES`). La musique reste donc disponible en ligne, sans fichier protégé ; « Audio indisponible » n'apparaît que si cette boucle elle-même ne peut pas être chargée.
 
 ### Raccourcis clavier et easter egg
 - **Espace** : lance / met en pause la musique (ignoré si un bouton, un lien ou un champ a le focus, ou si la fenêtre de détails est ouverte ; la page ne défile pas dans ce cas).
@@ -108,7 +108,7 @@ portfolio-gta6/
     │   └── main.js          # Traductions + toutes les interactions (voir ci-dessous)
     ├── audio/
     │   ├── flower-in-a-hurricane.mp3 / .wav   # Morceau de Justice (NON versionné, à ajouter en local)
-    │   └── vice-city-night-drive.wav          # Ancienne boucle synthwave (plus utilisée par le lecteur)
+    │   └── vice-city-night-drive.wav          # Boucle synthwave CC0 : repli du lecteur si les pistes locales sont absentes
     └── img/
         ├── favicon.svg                # Logo LEO.VC
         ├── og-image.png               # Aperçu de partage 1200×630
@@ -204,5 +204,5 @@ Le bouton de langue bascule uniquement entre `fr` et `en`. Pour ajouter une troi
 - Conception et code : **Léo Baskarane** — [github.com/Amaterasu-leox](https://github.com/Amaterasu-leox)
 - Inspiration visuelle : l'univers de *Grand Theft Auto VI* (Rockstar Games). Projet de fan sans lien officiel.
 - Le portrait de la fiche personnage est un artwork de *GTA VI* appartenant à Rockstar Games ; il est utilisé ici à titre purement illustratif. Pour une mise en ligne publique, privilégie une image dont tu détiens les droits.
-- Musique d'ambiance : *Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Origin]* — © Justice / ayants droit. Fichier non redistribué dans ce dépôt (ignoré par Git) ; usage local à titre illustratif. Pour une mise en ligne publique, vérifie les droits ou utilise une musique libre. L'ancienne boucle `vice-city-night-drive.wav` (générée par `tools/generate-ambience.js`, **CC0**) reste dans le dépôt mais n'est plus utilisée.
+- Musique d'ambiance : *Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Origin]* — © Justice / ayants droit. Fichier non redistribué dans ce dépôt (ignoré par Git) ; usage local à titre illustratif. Pour une mise en ligne publique, vérifie les droits ou utilise une musique libre. La boucle `vice-city-night-drive.wav` (générée par `tools/generate-ambience.js`, **CC0**) est versionnée dans le dépôt et sert de repli automatique du lecteur quand le morceau de Justice est absent, notamment sur GitHub Pages.
 - Polices : [Bebas Neue](https://fonts.google.com/specimen/Bebas+Neue), [Rajdhani](https://fonts.google.com/specimen/Rajdhani) et [Inter](https://fonts.google.com/specimen/Inter) via Google Fonts (licence OFL).
