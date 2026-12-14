@@ -209,7 +209,15 @@ main:focus-visible { outline: none; box-shadow: none; }
     background: var(--gradient); transform: scaleX(0); transform-origin: left;
     transition: transform .25s;
   }
-  .nav__links a.is-active::after { transform: scaleX(1); }
+  .nav__links a.is-active::after { transform: scaleX(1); box-shadow: 0 0 10px rgba(255, 107, 107, .8); }
+}
+/* Menu mobile : lien actif signalé par un liseré néon à gauche et un voile magenta
+   (l'anneau :focus-visible global reste intact : aucun outline n'est modifié ici) */
+@media (max-width: 800px) {
+  .nav__links a.is-active {
+    background: linear-gradient(90deg, rgba(200, 80, 192, .22), transparent 85%);
+    box-shadow: inset 4px 0 0 var(--coral), inset 6px 0 12px -4px rgba(255, 107, 107, .6);
+  }
 }
 
 .nav__actions { display: flex; align-items: center; gap: .8rem; }
