@@ -478,10 +478,11 @@ main:focus-visible { outline: none; box-shadow: none; }
 .status-tag--wip      { color: #FFD98F; border-color: rgba(255, 204, 112, .6); background: rgba(255, 204, 112, .1); }
 .status-tag--supervised { color: #F0A8EA; border-color: rgba(200, 80, 192, .7);  background: rgba(200, 80, 192, .14); }
 
-/* Actions ancrées en bas de carte : même position quelle que soit la hauteur du reste */
+/* Actions ancrées en bas de carte : la description s'étire (flex-grow) et pousse tags/badge + séparateur
+   vers le bas, donc l'écart tags → séparateur est identique dans toutes les cartes, à toute largeur */
 .mission__actions {
   display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem;
-  margin-top: auto; padding-top: 1rem;
+  margin-top: 0; padding-top: 1rem;   /* pas d'espace auto ici : il est absorbé par .mission__desc (flex-grow) */
   border-top: 1px solid rgba(255, 107, 107, .18);
 }
 .mission__more {
@@ -493,10 +494,10 @@ main:focus-visible { outline: none; box-shadow: none; }
 .mission__more:hover { background: var(--coral); color: #1a0f1f; box-shadow: var(--glow-coral); transform: translateY(-2px); }
 
 .mission__name { color: #FFF8F0; }
-.mission__desc { color: #D6CEEA; }
+.mission__desc { color: #D6CEEA; flex: 1 0 auto; }
 .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
 /* Les tags restent collés à leur contenu (le badge « Démo live » les suit de près) ;
-   c'est .mission__actions { margin-top: auto } qui absorbe l'espace libre et garde les boutons alignés. */
+   c'est .mission__desc { flex-grow: 1 } qui absorbe l'espace libre et garde séparateurs et boutons alignés. */
 .mission .tags { align-content: flex-start; }
 /* Respiration minimale avant le séparateur des actions (dernier bloc de contenu : tags ou badge démo) */
 .mission > :nth-last-child(2) { margin-bottom: .6rem; }
