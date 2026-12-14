@@ -86,6 +86,11 @@ Toutes les couleurs, rayons et hauteurs récurrents sont des variables CSS décl
 - Si le fichier est introuvable ou non supporté, le bouton affiche « Audio indisponible — réessayer » et le reste du site continue de fonctionner ; un clic relance le chargement.
 - Le morceau est *Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Origin]* de **Justice**. Protégé par le droit d'auteur, `assets/audio/flower-in-a-hurricane.mp3` (ou `.wav`) est **ignoré par Git** (voir `.gitignore`) et doit être déposé en local ; les chemins sont déclarés dans `AUDIO_SOURCES` (`main.js`), le `.mp3` étant essayé avant le `.wav`. Sans ce fichier (par exemple sur GitHub Pages), le bouton affiche simplement « Audio indisponible — réessayer ».
 
+### Raccourcis clavier et easter egg
+- **Espace** : lance / met en pause la musique (ignoré si un bouton, un lien ou un champ a le focus, ou si la fenêtre de détails est ouverte ; la page ne défile pas dans ce cas).
+- **Échap** : ferme le menu mobile, les infobulles et la fenêtre de détails.
+- **Easter egg** : tape `VICECITY` au clavier (hors champ de saisie) pour afficher une notification façon code de triche GTA : « CHEAT ACTIVATED — RESPECT + ». Le code est la constante `CHEAT_CODE` de `initShortcuts()` dans `main.js`.
+
 ### Effets visuels
 - Parallaxe légère du Hero, scanlines et halo néon, apparition progressive des sections au défilement (*reveal*), favicon SVG aux couleurs de LEO.VC.
 - Tous les effets respectent `prefers-reduced-motion: reduce` (voir plus bas).
@@ -182,7 +187,7 @@ Le bouton de langue bascule uniquement entre `fr` et `en`. Pour ajouter une troi
 
 - **Titres** : un seul `h1` (Hero), puis `h2` par section et `h3` pour les éléments ; la fenêtre de détails a son propre `h2`.
 - **Contrastes** : les textes de contenu atteignent au moins le niveau WCAG AA (4,5:1) ; la plupart dépassent 7:1 (AAA).
-- **Clavier** : focus néon visible (`:focus-visible`), infobulles accessibles au focus, `Échap` pour le menu, les infobulles et la fenêtre de détails.
+- **Clavier** : anneau de focus doré visible sur tous les éléments interactifs (`:focus-visible` global dans `style.css`), lien d'évitement « Aller au contenu », infobulles accessibles au focus, `Échap` pour le menu, les infobulles et la fenêtre de détails, `Espace` pour la musique.
 - **Lecteurs d'écran** : `aria-label` traduits, `aria-expanded` sur le burger, `aria-pressed` sur les filtres, annonce du compteur de filtres et de la copie d'e-mail (`aria-live`).
 - **`prefers-reduced-motion: reduce`** : transitions, animations, parallaxe, *reveal* et défilement doux sont désactivés, pseudo-éléments compris.
 - **SEO** : meta description, balises Open Graph (`og:title`, `og:description`, `og:type`, `og:url`, `og:image` en URL absolue GitHub Pages, `og:locale`) et `twitter:card`, favicon SVG, `theme-color`.
