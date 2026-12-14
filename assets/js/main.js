@@ -48,12 +48,6 @@ const translations = {
     "missions.m3": "Portfolio personnel avec un terminal interactif pour explorer mon profil en ligne de commande.",
     "missions.demo": "Démo live",
     "missions.details": "Voir le détail",
-    "missions.copy": "Copier le lien",
-    "missions.copy_aria": "Copier le lien de cette mission",
-    "missions.copied": "Lien copié !",
-    "missions.copy_error": "Copie impossible",
-    "missions.copied_sr": "Lien de la mission copié dans le presse-papiers",
-    "missions.copy_error_sr": "Impossible de copier le lien de la mission",
     "missions.filter": "Filtrer par techno",
     "filter.all": "Tous",
     "missions.count_one": "{n} / {total} mission affichée",
@@ -186,12 +180,6 @@ const translations = {
     "missions.m3": "Personal portfolio with an interactive terminal to explore my profile from the command line.",
     "missions.demo": "Live demo",
     "missions.details": "View details",
-    "missions.copy": "Copy link",
-    "missions.copy_aria": "Copy the link to this mission",
-    "missions.copied": "Link copied!",
-    "missions.copy_error": "Copy failed",
-    "missions.copied_sr": "Mission link copied to the clipboard",
-    "missions.copy_error_sr": "Could not copy the mission link",
     "missions.filter": "Filter by tech",
     "filter.all": "All",
     "missions.count_one": "{n} / {total} mission shown",
@@ -466,33 +454,6 @@ async function copyText(text) {
   const ok = document.execCommand("copy");
   ta.remove();
   if (!ok) throw new Error("copy failed");
-}
-
-/* Bouton « Copier le lien » des cartes : URL de la page + ancre de la carte */
-function initCopyLinks() {
-  const status = document.getElementById("link-status");
-  const timers = new WeakMap();
-
-  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
-    const label = btn.querySelector(".mission__link-label");
-    btn.addEventListener("click", async () => {
-      const url = location.href.split("#")[0] + "#" + btn.dataset.copyLink;
-      let ok = true;
-      try { await copyText(url); } catch (_) { ok = false; }
-
-      if (label) label.textContent = t(ok ? "missions.copied" : "missions.copy_error");
-      btn.classList.toggle("is-copied", ok);
-      btn.classList.toggle("is-error", !ok);
-      if (status) status.textContent = t(ok ? "missions.copied_sr" : "missions.copy_error_sr");
-
-      clearTimeout(timers.get(btn));
-      timers.set(btn, setTimeout(() => {
-        if (label) label.textContent = t("missions.copy");   // relit la langue courante
-        btn.classList.remove("is-copied", "is-error");
-        if (status) status.textContent = "";
-      }, 2200));
-    });
-  });
 }
 
 function initCopyEmail() {
@@ -937,7 +898,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // L'audio est un bonus : s'il échoue, le reste du site doit continuer à fonctionner
   try { initAudio(); } catch (_) { /* ignoré */ }
   initCopyEmail();
-  initCopyLinks();
   initShortcuts();
 
   const toggle = document.getElementById("lang-toggle");

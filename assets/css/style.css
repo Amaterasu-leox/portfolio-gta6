@@ -491,17 +491,6 @@ main:focus-visible { outline: none; box-shadow: none; }
   background: rgba(255, 107, 107, .12); color: var(--text); border: 1px solid var(--coral);
   transition: background .2s, box-shadow .2s, transform .2s;
 }
-/* Bouton discret « Copier le lien » : poussé à droite, sans changer la hauteur de la rangée d'actions */
-.mission__link {
-  margin-left: auto;
-  font-family: var(--font-ui); font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
-  padding: .3rem .75rem; border-radius: 999px; cursor: pointer;
-  background: transparent; color: var(--text-muted); border: 1px solid rgba(200, 80, 192, .45);
-  transition: color .2s, border-color .2s, box-shadow .2s, background .2s;
-}
-.mission__link:hover { color: var(--gold); border-color: var(--magenta); box-shadow: var(--glow-magenta); }
-.mission__link.is-copied { color: #7CFFC4; border-color: rgba(92, 255, 176, .6); background: rgba(92, 255, 176, .1); }
-.mission__link.is-error { color: #FF8A8A; border-color: var(--coral); }
 .mission__more:hover { background: var(--coral); color: #1a0f1f; box-shadow: var(--glow-coral); transform: translateY(-2px); }
 
 .mission__name { color: #FFF8F0; }
@@ -710,8 +699,8 @@ body.is-modal { overflow: hidden; }
 
 /* Zones tactiles : 44 px minimum sur écrans tactiles / mobiles (FR et EN) */
 @media (max-width: 800px), (pointer: coarse) {
-  .filter, .filters__reset, .mission__more, .mission__link, .mission__demo, .lang-btn { min-height: 44px; }
-  .filter, .filters__reset, .mission__more, .mission__link, .mission__demo { display: inline-flex; align-items: center; }
+  .filter, .filters__reset, .mission__more, .mission__demo, .lang-btn { min-height: 44px; }
+  .filter, .filters__reset, .mission__more, .mission__demo { display: inline-flex; align-items: center; }
   .lang-btn { padding: .3rem 1rem; }
   .footer__nav { gap: 0; }
   .footer__nav a, .footer__github { display: inline-flex; align-items: center; min-height: 44px; }
