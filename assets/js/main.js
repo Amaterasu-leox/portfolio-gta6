@@ -11,6 +11,7 @@ const translations = {
     "nav.profile": "Profil",
     "nav.missions": "Missions",
     "nav.skills": "Compétences",
+    "nav.characters": "Personnages",
     "nav.contact": "Contact",
     "top.aria": "Retour en haut",
     "nav.aria": "Navigation principale",
@@ -119,6 +120,23 @@ const translations = {
     "skill.wsl": "Mon environnement de développement : terminal Linux, Python et Git sous Windows.",
     "skill.github": "Versionnement et hébergement de mes projets, avec l'historique des modifications.",
 
+    "characters.title": "Personnages",
+    "characters.intro": "Les visages de GTA 6 à Leonida : fiches courtes, sans spoiler.",
+    "char.lucia.role": "Protagoniste",
+    "char.lucia.desc": "Une des deux têtes d'affiche du jeu. Elle forme avec Jason un duo de hors-la-loi à Leonida.",
+    "char.jason.role": "Protagoniste",
+    "char.jason.desc": "L'autre tête d'affiche. Il voudrait une vie tranquille, mais les circonstances en décident autrement.",
+    "char.cal.role": "Allié de Jason",
+    "char.cal.desc": "Un proche de Jason, plutôt du genre à rester en retrait des coups de feu.",
+    "char.boobie.role": "Homme d'affaires",
+    "char.boobie.desc": "Figure de la vie nocturne de Vice City, connu pour ses affaires dans les clubs.",
+    "char.dre.role": "Scène rap",
+    "char.dre.desc": "Un nom de la scène rap locale, très présent sur les réseaux.",
+    "char.raul.role": "Braqueur",
+    "char.raul.desc": "Un spécialiste des braquages de banque, qui en a fait un art.",
+    "char.brian.role": "Pègre locale",
+    "char.brian.desc": "Un personnage de l'entourage de Jason et Cal, côté pègre de Leonida.",
+
     "audio.play": "Lancer la musique",
     "audio.pause": "Pause",
     "audio.original": "Écouter l'original",
@@ -144,6 +162,7 @@ const translations = {
     "nav.profile": "Profile",
     "nav.missions": "Missions",
     "nav.skills": "Skills",
+    "nav.characters": "Characters",
     "nav.contact": "Contact",
     "top.aria": "Back to top",
     "nav.aria": "Main navigation",
@@ -251,6 +270,23 @@ const translations = {
     "skill.vscode": "My daily editor, connected to WSL to develop directly inside Linux.",
     "skill.wsl": "My development environment: Linux terminal, Python and Git on Windows.",
     "skill.github": "Versioning and hosting for my projects, with the full change history.",
+
+    "characters.title": "Characters",
+    "characters.intro": "The faces of GTA 6 in Leonida: short profiles, no spoilers.",
+    "char.lucia.role": "Protagonist",
+    "char.lucia.desc": "One of the game's two leads. She teams up with Jason as an outlaw duo in Leonida.",
+    "char.jason.role": "Protagonist",
+    "char.jason.desc": "The other lead. He wants an easy life, but circumstances keep getting in the way.",
+    "char.cal.role": "Jason's ally",
+    "char.cal.desc": "Someone close to Jason, more the type to stay out of the line of fire.",
+    "char.boobie.role": "Businessman",
+    "char.boobie.desc": "A Vice City nightlife figure, known for his dealings in the clubs.",
+    "char.dre.role": "Rap scene",
+    "char.dre.desc": "A name on the local rap scene, very active on social media.",
+    "char.raul.role": "Bank robber",
+    "char.raul.desc": "A bank-heist specialist who has turned robbery into an art.",
+    "char.brian.role": "Local underworld",
+    "char.brian.desc": "A figure in Jason and Cal's circle, on the Leonida underworld side.",
 
     "audio.play": "Play music",
     "audio.pause": "Pause",
@@ -525,7 +561,7 @@ function initReveal() {
   if (REDUCED_MOTION.matches || !("IntersectionObserver" in window)) return;
 
   const targets = document.querySelectorAll(
-    ".section__title, .contact__intro, .skills__hint, .filters, .profile, .profile__cta, .mission, .skill-group, .contact__card"
+    ".section__title, .contact__intro, .skills__hint, .characters__intro, .character, .filters, .profile, .profile__cta, .mission, .skill-group, .contact__card"
   );
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
