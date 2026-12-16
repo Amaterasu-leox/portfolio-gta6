@@ -280,49 +280,71 @@
     </section>
 
     <!-- ============ PERSONNAGES ============ -->
-    <!-- Pas d'images : monogrammes en CSS (aucun visuel protégé ajouté). Fiches courtes, à vérifier sur le site officiel de Rockstar. -->
+    <!-- Images : à déposer dans assets/images/characters/ (nom-du-personnage.webp, carré). Visuels protégés : ne les ajouter qu'avec une autorisation vérifiée.
+         Si le fichier manque ou échoue (onerror), l'<img> est retirée et le monogramme CSS reste affiché. Fiches courtes, à vérifier sur le site officiel de Rockstar. -->
     <section class="section" id="characters">
       <h2 class="section__title" data-i18n="characters.title">Personnages</h2>
       <p class="characters__intro" data-i18n="characters.intro">Les visages de GTA 6 à Leonida : fiches courtes, sans spoiler.</p>
       <div class="characters">
         <article class="character">
-          <span class="character__mono" aria-hidden="true">LC</span>
+          <div class="character__media" aria-hidden="true">
+            <span class="character__mono">LC</span>
+            <img class="character__img" src="assets/images/characters/lucia-caminos.webp" alt="" width="320" height="320" loading="lazy" decoding="async" onerror="this.remove()">
+          </div>
           <p class="character__role" data-i18n="char.lucia.role">Protagoniste</p>
           <h3 class="character__name">Lucia Caminos</h3>
           <p class="character__desc" data-i18n="char.lucia.desc">Une des deux têtes d'affiche du jeu. Elle forme avec Jason un duo de hors-la-loi à Leonida.</p>
         </article>
         <article class="character">
-          <span class="character__mono" aria-hidden="true">JD</span>
+          <div class="character__media" aria-hidden="true">
+            <span class="character__mono">JD</span>
+            <img class="character__img" src="assets/images/characters/jason-duval.webp" alt="" width="320" height="320" loading="lazy" decoding="async" onerror="this.remove()">
+          </div>
           <p class="character__role" data-i18n="char.jason.role">Protagoniste</p>
           <h3 class="character__name">Jason Duval</h3>
           <p class="character__desc" data-i18n="char.jason.desc">L'autre tête d'affiche. Il voudrait une vie tranquille, mais les circonstances en décident autrement.</p>
         </article>
         <article class="character">
-          <span class="character__mono" aria-hidden="true">CH</span>
+          <div class="character__media" aria-hidden="true">
+            <span class="character__mono">CH</span>
+            <img class="character__img" src="assets/images/characters/cal-hampton.webp" alt="" width="320" height="320" loading="lazy" decoding="async" onerror="this.remove()">
+          </div>
           <p class="character__role" data-i18n="char.cal.role">Allié de Jason</p>
           <h3 class="character__name">Cal Hampton</h3>
           <p class="character__desc" data-i18n="char.cal.desc">Un proche de Jason, plutôt du genre à rester en retrait des coups de feu.</p>
         </article>
         <article class="character">
-          <span class="character__mono" aria-hidden="true">BI</span>
+          <div class="character__media" aria-hidden="true">
+            <span class="character__mono">BI</span>
+            <img class="character__img" src="assets/images/characters/boobie-ike.webp" alt="" width="320" height="320" loading="lazy" decoding="async" onerror="this.remove()">
+          </div>
           <p class="character__role" data-i18n="char.boobie.role">Homme d'affaires</p>
           <h3 class="character__name">Boobie Ike</h3>
           <p class="character__desc" data-i18n="char.boobie.desc">Figure de la vie nocturne de Vice City, connu pour ses affaires dans les clubs.</p>
         </article>
         <article class="character">
-          <span class="character__mono" aria-hidden="true">DP</span>
+          <div class="character__media" aria-hidden="true">
+            <span class="character__mono">DP</span>
+            <img class="character__img" src="assets/images/characters/dre-quan-priest.webp" alt="" width="320" height="320" loading="lazy" decoding="async" onerror="this.remove()">
+          </div>
           <p class="character__role" data-i18n="char.dre.role">Scène rap</p>
           <h3 class="character__name">Dre'Quan Priest</h3>
           <p class="character__desc" data-i18n="char.dre.desc">Un nom de la scène rap locale, très présent sur les réseaux.</p>
         </article>
         <article class="character">
-          <span class="character__mono" aria-hidden="true">RB</span>
+          <div class="character__media" aria-hidden="true">
+            <span class="character__mono">RB</span>
+            <img class="character__img" src="assets/images/characters/raul-bautista.webp" alt="" width="320" height="320" loading="lazy" decoding="async" onerror="this.remove()">
+          </div>
           <p class="character__role" data-i18n="char.raul.role">Braqueur</p>
           <h3 class="character__name">Raul Bautista</h3>
           <p class="character__desc" data-i18n="char.raul.desc">Un spécialiste des braquages de banque, qui en a fait un art.</p>
         </article>
         <article class="character">
-          <span class="character__mono" aria-hidden="true">BH</span>
+          <div class="character__media" aria-hidden="true">
+            <span class="character__mono">BH</span>
+            <img class="character__img" src="assets/images/characters/brian-heder.webp" alt="" width="320" height="320" loading="lazy" decoding="async" onerror="this.remove()">
+          </div>
           <p class="character__role" data-i18n="char.brian.role">Pègre locale</p>
           <h3 class="character__name">Brian Heder</h3>
           <p class="character__desc" data-i18n="char.brian.desc">Un personnage de l'entourage de Jason et Cal, côté pègre de Leonida.</p>
