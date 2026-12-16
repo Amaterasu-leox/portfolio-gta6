@@ -14,3 +14,6 @@ __pycache__/
 # Morceau protégé par le droit d'auteur : à déposer en local, ne pas pousser sur GitHub
 assets/audio/flower-in-a-hurricane.mp3
 assets/audio/flower-in-a-hurricane.wav
+
+# Captures de jeu (GTA 6) : à déposer en local, ne pas pousser sur GitHub (repli automatique vers les monogrammes CSS)
+assets/images/characters/*.webp
