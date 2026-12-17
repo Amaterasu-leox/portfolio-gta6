@@ -143,6 +143,10 @@ const translations = {
     "audio.error": "Audio indisponible — réessayer",
     "audio.status_on": "Musique d'ambiance en lecture",
     "audio.status_off": "Musique d'ambiance en pause",
+    "audio.next": "Piste suivante",
+    "audio.tag": "Ambiance GTA VI · nuit néon",
+    "audio.none": "Aucune musique choisie",
+    "audio.none_hint": "Ajoute un fichier dans fr-playlist.js",
 
     "contact.title": "Contact",
     "contact.intro": "Une mission à me confier ? Écris-moi, je réponds vite.",
@@ -294,6 +298,10 @@ const translations = {
     "audio.error": "Audio unavailable — retry",
     "audio.status_on": "Ambient music playing",
     "audio.status_off": "Ambient music paused",
+    "audio.next": "Next track",
+    "audio.tag": "GTA VI ambience · neon night",
+    "audio.none": "No music chosen",
+    "audio.none_hint": "Add a file in fr-playlist.js",
 
     "contact.title": "Contact",
     "contact.intro": "Got a mission for me? Drop me a line, I reply fast.",
@@ -772,10 +780,7 @@ const AUDIO_VOLUME = 0.25;
 // Chemins RELATIFS, casse exacte (GitHub Pages est sensible à la casse).
 const AUDIO_SOURCES = [
   { src: "assets/audio/flower-in-a-hurricane.mp3", type: "audio/mpeg" },
-  { src: "assets/audio/flower-in-a-hurricane.wav", type: "audio/wav" },
-  // Repli versionné (CC0) : le morceau protégé est ignoré par Git, donc absent de GitHub Pages.
-  // Sans ce repli, le bouton affichait « Audio indisponible » en ligne.
-  { src: "assets/audio/vice-city-night-drive.wav", type: "audio/wav" }
+  { src: "assets/audio/flower-in-a-hurricane.wav", type: "audio/wav" }
 ];
 let audioState = "idle";   // idle | playing | paused | error
 
@@ -788,6 +793,8 @@ function updateAudioUi() {
   label.textContent = t(key);
   btn.classList.toggle("is-playing", audioState === "playing");
   btn.classList.toggle("is-error", audioState === "error");
+  // Playlist d'ambiance (fr-playlist.js) : titre et genre dans la langue active
+  if (window.FrPlaylist) window.FrPlaylist.render();
 }
 
 function setAudioState(state) {
@@ -804,6 +811,9 @@ function initAudio() {
   const audio = document.getElementById("ambient-audio");
   const btn = document.getElementById("audio-toggle");
   if (!audio || !btn) return;
+  // La playlist d'ambiance (fr-playlist.js) pilote le lecteur : on n'installe pas un second gestionnaire.
+  // Sans ce script, ce lecteur d'origine (AUDIO_SOURCES) reste le repli.
+  if (window.FR_PLAYLIST_ACTIVE) return;
   audio.volume = AUDIO_VOLUME;
 
   // preload="none" (dans le HTML) : rien n'est téléchargé avant le clic.
