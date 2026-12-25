@@ -101,8 +101,9 @@
     audio.volume = typeof AUDIO_VOLUME === "number" ? AUDIO_VOLUME : 0.25;
     audio.loop = false;       // la lecture enchaîne les pistes (le HTML garde `loop` pour l'ancien lecteur)
     render();
-    // « Suivant » n'a de sens qu'avec au moins 2 pistes : masqué sinon, visible dès qu'une 2ᵉ est déclarée
-    if (nextBtn) { nextBtn.hidden = TRACKS.length <= 1; nextBtn.disabled = TRACKS.length <= 1; }
+    // « Suivant » reste visible et actif même avec une seule piste (il relance alors la même piste) ;
+    // seul le cas « aucune piste » le désactive.
+    if (nextBtn) { nextBtn.hidden = false; nextBtn.disabled = TRACKS.length === 0; }
 
     async function begin(from) {
       if (!TRACKS.length) { render(); announceNone(); return; }   // aucun fichier défini : on n'invente pas de son
