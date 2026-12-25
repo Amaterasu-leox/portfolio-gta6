@@ -163,6 +163,7 @@ main:focus-visible { outline: none; box-shadow: none; }
   border-radius: 50%; color: #FFB36B; background: transparent; border: 1px solid var(--violet);
   transition: box-shadow .2s, background .2s, transform .2s;
 }
+.audio-track__next[hidden] { display: none; }   /* sinon display: grid l'emporte sur [hidden] */
 .audio-track__next:disabled { opacity: .35; cursor: not-allowed; border-color: rgba(139, 92, 246, .45); color: var(--text-muted); }
 .audio-track__next:disabled:hover { background: transparent; box-shadow: none; transform: none; }
 .audio-track__next:hover:not(:disabled) { background: rgba(139, 92, 246, .22); box-shadow: 0 0 14px rgba(139, 92, 246, .6); transform: translateX(2px); }
