@@ -26,24 +26,10 @@
       genre: "Synthé nocturne",
       genreEn: "Night synth",
       src: "assets/audio/vice-city-night-drive.wav"
-    },
-    // Pistes de type LIEN (pas de fichier hébergé, pas de <audio>) : s'ouvrent dans un nouvel onglet.
-    {
-      title: "Flower In A Hurricane (ft. Tame Impala, SZA, King Gizzard & the Lizard Wizard)",
-      genre: "Ambiance VI · Nuit néon · lien externe",
-      genreEn: "VI ambience · Neon night · external link",   // optionnel : genre affiché quand le site est en anglais
-      href: "https://www.youtube.com/watch?v=5dPwBWvmcbQ"
-    },
-    {
-      title: "My Only Vice (avec The Weeknd)",
-      genre: "Justice · lien externe",
-      genreEn: "Justice · external link",
-      href: "https://www.youtube.com/results?search_query=Justice+The+Weeknd+My+Only+Vice+GTA+VI"
     }
   ];
 
-  const LINKS = CHOSEN_TRACKS.filter((t) => t.href);   // pistes-liens : jamais lues par <audio>
-  const TRACKS = CHOSEN_TRACKS.filter((t) => t.src).map((t) => ({ title: t.title || "", genre: t.genre || "", genreEn: t.genreEn || t.genre || "", srcs: [].concat(t.src) }));
+  const TRACKS = CHOSEN_TRACKS.map((t) => ({ title: t.title || "", genre: t.genre || "", genreEn: t.genreEn || t.genre || "", srcs: [].concat(t.src) }));
 
   let index = 0;            // piste sélectionnée
   let ready = false;        // une source est chargée : un clic peut simplement reprendre
@@ -70,23 +56,6 @@
     genre.textContent = document.documentElement.lang === "en" ? track.genreEn : track.genre;
   }
   window.FrPlaylist = { render };
-
-  /** Affiche chaque piste-lien comme un vrai <a> (nouvel onglet, sans <audio>). */
-  function renderLinks() {
-    const first = $("audio-track-title");
-    const box = first && first.parentElement;
-    if (!box) return;
-    LINKS.forEach((l) => {
-      const a = document.createElement("a");
-      a.className = "audio-track__link";
-      a.href = l.href;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = "↗ " + l.title;
-      a.title = l.title;
-      box.appendChild(a);
-    });
-  }
 
   function announce() {
     const status = $("audio-status");
@@ -132,7 +101,6 @@
     audio.volume = typeof AUDIO_VOLUME === "number" ? AUDIO_VOLUME : 0.25;
     audio.loop = false;       // la lecture enchaîne les pistes (le HTML garde `loop` pour l'ancien lecteur)
     render();
-    renderLinks();
     // « Suivant » n'a de sens qu'avec au moins 2 pistes : grisé sinon, actif dès qu'une 2ᵉ est déclarée
     if (nextBtn) nextBtn.disabled = TRACKS.length <= 1;
 

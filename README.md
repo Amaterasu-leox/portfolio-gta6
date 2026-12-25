@@ -85,7 +85,7 @@ Toutes les couleurs, rayons et hauteurs récurrents sont des variables CSS décl
 - **Jamais de lecture automatique** : le son ne démarre qu'au clic. Le fichier n'est même pas téléchargé avant (`preload="none"`).
 - Volume modéré par défaut (**0,25**, constante `AUDIO_VOLUME` dans `main.js`).
 - Les sources sont essayées dans l'ordre ; si aucune n'est lisible, le bouton affiche « Audio indisponible — réessayer » et le reste du site continue de fonctionner ; un clic relance le chargement.
-- Lecteur d'origine (utilisé seulement si `fr-playlist.js` est absent) : il joue `assets/audio/vice-city-night-drive.wav` (versionné, donc aucun 404 sur GitHub Pages ; chemins dans `AUDIO_SOURCES`, `main.js`). *Flower In A Hurricane* et *My Only Vice* de **Justice** (protégés par le droit d'auteur) ne sont pas hébergés : ce sont des pistes-liens (`href`, nouvel onglet) dans `fr-playlist.js`. Si le fichier est absent, le bouton affiche « Audio indisponible ».
+- Lecteur d'origine (utilisé seulement si `fr-playlist.js` est absent) : il joue `assets/audio/vice-city-night-drive.wav` (versionné, donc aucun 404 sur GitHub Pages ; chemins dans `AUDIO_SOURCES`, `main.js`). Les morceaux protégés par le droit d'auteur (ex. *Flower In A Hurricane* de **Justice**) ne sont pas hébergés. Si le fichier est absent, le bouton affiche « Audio indisponible ».
 
 ### Raccourcis clavier et easter egg
 - **Espace** : lance / met en pause la musique (ignoré si un bouton, un lien ou un champ a le focus, ou si la fenêtre de détails est ouverte ; la page ne défile pas dans ce cas).
@@ -177,7 +177,7 @@ node --check assets/js/main.js
 | Le détail d'un projet | `PROJECTS` dans `main.js` (nom, techno, liens) + clés `proj.<id>.*` du dictionnaire |
 | Une compétence | `index.html`, section Compétences + clé `skill.<id>` du dictionnaire |
 | Les couleurs | Variables `:root` dans `style.css` |
-| La musique | Déposer un fichier libre de droits dans `assets/audio/` (un morceau protégé : plutôt une piste-lien `href` dans `fr-playlist.js`) et adapter `AUDIO_SOURCES` dans `main.js` (garder un chemin **relatif** et respecter la casse du nom de fichier : GitHub Pages y est sensible) |
+| La musique | Déposer un fichier libre de droits dans `assets/audio/` (jamais un morceau protégé) et adapter `AUDIO_SOURCES` dans `main.js` (garder un chemin **relatif** et respecter la casse du nom de fichier : GitHub Pages y est sensible) |
 | Le volume par défaut | `AUDIO_VOLUME` dans `main.js` (0 à 1) |
 | La boucle générée | Tempo, accords et mixage dans `tools/generate-ambience.js`, puis `node tools/generate-ambience.js` |
 | L'intensité des scanlines / du voile du Hero | `.hero__scan` et `.hero__content::before` dans `style.css` |
