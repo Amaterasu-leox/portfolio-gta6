@@ -152,6 +152,8 @@ main:focus-visible { outline: none; box-shadow: none; }
   box-shadow: 0 0 14px rgba(139, 92, 246, .25);
   transition: box-shadow .3s, border-color .3s;
 }
+/* Sans bouton « suivant » (une seule piste) : le padding gauche de .3rem n'était prévu que pour le rond de 28px ; on remet un vrai retrait */
+.audio-track:has(.audio-track__next[hidden]) { padding-left: .9rem; }
 /* Pendant la lecture : halo violet/rose (le bouton audio précède le bloc dans le DOM) */
 .audio-btn.is-playing ~ .audio-track { border-color: var(--magenta); box-shadow: 0 0 18px rgba(200, 80, 192, .45), 0 0 30px rgba(255, 138, 61, .2); }
 .audio-track__tag {
