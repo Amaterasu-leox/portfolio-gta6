@@ -776,11 +776,10 @@ function initModal() {
    - Volume modéré par défaut ; erreurs de chargement gérées sans rien casser
    ========================================================== */
 const AUDIO_VOLUME = 0.25;
-// Piste cible (fichiers à déposer en local, ignorés par Git). Le 1er format lisible est utilisé.
+// Repli (si fr-playlist.js est absent) : uniquement des fichiers versionnés, donc jamais de 404 sur GitHub Pages.
 // Chemins RELATIFS, casse exacte (GitHub Pages est sensible à la casse).
 const AUDIO_SOURCES = [
-  { src: "assets/audio/flower-in-a-hurricane.mp3", type: "audio/mpeg" },
-  { src: "assets/audio/flower-in-a-hurricane.wav", type: "audio/wav" }
+  { src: "assets/audio/vice-city-night-drive.wav", type: "audio/wav" }
 ];
 let audioState = "idle";   // idle | playing | paused | error
 

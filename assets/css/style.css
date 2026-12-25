@@ -170,6 +170,8 @@ main:focus-visible { outline: none; box-shadow: none; }
 .audio-track__tag, .audio-track__title, .audio-track__genre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .audio-track__title { font-family: var(--font-ui); font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
 .audio-track__genre { font-size: .7rem; color: var(--text-muted); }
+.audio-track__link { display: block; font-size: .7rem; color: var(--text-muted); text-decoration: underline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.audio-track__link:hover, .audio-track__link:focus-visible { color: inherit; }
 
 /* Lien discret vers le morceau officiel : tout en haut du dock (sa largeur varie selon la langue et l'état) */
 .audio-original {
