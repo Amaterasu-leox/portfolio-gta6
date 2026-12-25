@@ -145,19 +145,19 @@ main:focus-visible { outline: none; box-shadow: none; }
 /* Piste active + bouton « suivant » : entre le bouton audio et le lien (même ambiance néon) */
 .audio-track {
   display: inline-flex; align-items: center; gap: .55rem; max-width: min(320px, calc(100vw - 2.4rem));
-  padding: .3rem .9rem .3rem .3rem; border-radius: 22px;
+  padding: .6rem 1.1rem; border-radius: 20px;
   background: linear-gradient(135deg, rgba(139, 92, 246, .22), rgba(13, 11, 20, .88) 55%, rgba(255, 138, 61, .14));
   backdrop-filter: blur(6px);
   border: 1px solid rgba(139, 92, 246, .6);
   box-shadow: 0 0 14px rgba(139, 92, 246, .25);
   transition: box-shadow .3s, border-color .3s;
 }
-/* Sans bouton « suivant » (une seule piste) : le padding gauche de .3rem n'était prévu que pour le rond de 28px ; on remet un vrai retrait */
-.audio-track:has(.audio-track__next[hidden]) { padding-left: .9rem; }
+/* Avec le bouton « suivant » (2 pistes ou plus) : le rond de 28px réduit le retrait gauche */
+.audio-track:has(.audio-track__next:not([hidden])) { padding: .3rem 1.1rem .3rem .3rem; }
 /* Pendant la lecture : halo violet/rose (le bouton audio précède le bloc dans le DOM) */
 .audio-btn.is-playing ~ .audio-track { border-color: var(--magenta); box-shadow: 0 0 18px rgba(200, 80, 192, .45), 0 0 30px rgba(255, 138, 61, .2); }
 .audio-track__tag {
-  font-family: var(--font-ui); font-weight: 700; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase;
+  font-family: var(--font-ui); font-weight: 700; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; line-height: 1.4;
   background: var(--gradient-vi); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 .audio-track__next {
